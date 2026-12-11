@@ -592,7 +592,6 @@ body:not(.is-admin) .admin-only{display:none !important}
 .notice{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:12px 14px 12px 18px;margin-bottom:14px;border-radius:14px;background:var(--accent-wash);border:1px solid var(--accent-line)}
 .notice-text{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--text)}
 .notice-text .ic{color:var(--accent-text)}
-#admin-notice:not(:empty){margin-bottom:8px}
 
 /* profile */
 .ph-actions{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
@@ -639,13 +638,6 @@ body:not(.is-admin) .admin-only{display:none !important}
 .staff-main{flex:1;min-width:0}
 .staff-main .row-title,.staff-main .row-sub{white-space:normal}
 .staff-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
-#class-list .fc-icon{width:38px;height:38px}
-.row.row-edit{cursor:default;gap:10px;padding:11px 0}
-.row-edit .input{flex:1;min-width:0;height:40px;font-weight:600;color:var(--heading)}
-@media (max-width:480px){ .row-edit .row-art,#class-list .row .chev{display:none} #class-list .row{gap:10px} }
-@media (max-width:400px){ .row-edit{flex-wrap:wrap} .row-edit .input{flex-basis:100%} }
-.class-add{display:flex;flex-wrap:wrap;gap:10px;padding:8px 26px 24px}
-.class-add .input{flex:1 1 240px;height:42px}
 
 /* register */
 .reg-controls{gap:10px 14px}
@@ -725,7 +717,6 @@ body:not(.is-admin) .admin-only{display:none !important}
   .sg-warn,.sg-health{margin-left:18px;margin-right:18px}
   .sg-health div{grid-template-columns:1fr;gap:0}
   .sg-group dl > div{grid-template-columns:110px minmax(0,1fr)}
-  .class-add{padding:8px 18px 20px}
   .staff-row{flex-wrap:wrap}
   .staff-actions{width:100%;justify-content:flex-start;padding-left:56px}
   .reg-controls .filter{width:100%}
@@ -893,7 +884,6 @@ body{font-size:15.5px}
 .hero-verse figcaption{font-size:16.5px}
 
 /* Things waiting for the admin */
-#admin-notice:not(:empty){display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .notice{flex:1 1 320px;margin:0;padding:9px 9px 9px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .notice-text{font-size:15px}
 .notice-text .ic{color:var(--accent-text)}
@@ -1594,6 +1584,66 @@ body:not(.has-homework) .homework-only{display:none !important}
   .tb-menu .ic{width:20px;height:20px}
 }
 @media (prefers-reduced-motion:reduce){ .sidebar,.menu-scrim{transition:none !important} }
+/* ───────── Headteacher journey (December 2026) ───────── */
+body.is-admin .teacher-only{display:none !important}
+body.is-admin:not(.teaches) .teach-only{display:none !important}
+.nav-label{margin:16px 0 2px;padding:4px 12px;font-size:12.5px;font-weight:600;letter-spacing:.04em;opacity:.6;cursor:default;pointer-events:none}
+.admin-home{margin-bottom:20px}
+.admin-home:not(:has(> .card:not([hidden]))){display:none}
+.admin-home:has(> .card[hidden]){grid-template-columns:1fr}
+.setup{margin-bottom:20px}
+.setup[hidden],.needs[hidden],#school-today[hidden]{display:none}
+.setup-list{list-style:none;margin:0;padding:4px 26px 16px}
+.setup-step{display:flex;align-items:center;gap:14px;padding:12px 0}
+.setup-step + .setup-step{border-top:1px solid var(--line)}
+.setup-num{flex-shrink:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line-2);font-weight:700;font-size:14.5px;color:var(--text-2)}
+.setup-step.done .setup-num{border-color:var(--primary);background:var(--primary);color:#fff}
+.setup-step.done .setup-num .ic{width:16px;height:16px}
+.setup-step.done .row-title{color:var(--text-3)}
+.setup-step .row-title,.setup-step .row-sub{white-space:normal}
+body.is-admin .dash-students{display:none}
+body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
+.need{display:flex;align-items:center;gap:12px;padding:13px 0}
+.need + .need{border-top:1px solid var(--line)}
+.need > .ic{flex-shrink:0;width:18px;height:18px;color:var(--accent-text)}
+.need-text{flex:1;min-width:0;font-weight:600;font-size:15.5px;color:var(--text)}
+.needs .note-text{margin-top:4px}
+.st-row{gap:12px}
+.st-tag{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--text-3);white-space:nowrap}
+.st-tag.ok{color:var(--primary)}
+.st-tag .ic{width:14px;height:14px}
+.st-les{min-width:92px;text-align:right;font-size:13.5px;color:var(--text-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.class-card{display:flex;flex-direction:column;gap:12px;padding:22px 24px;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.class-card:hover{border-color:var(--accent-line)}
+.class-card h3{font-size:21px;font-weight:600;line-height:1.15;color:var(--heading)}
+.class-card .cc-who{font-size:14.5px;color:var(--text-2)}
+.class-grid .add-card{min-height:170px}
+.back-link{margin:0 0 14px 4px}
+.back-link .ic{width:16px;height:16px}
+.cp-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.cp-subjects{padding:0 26px 24px}
+.cp-note{margin-bottom:14px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.field-note{margin:2px 0 8px;font-size:14px;color:var(--text-3);line-height:1.5}
+.sf-more{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.sf-more > summary{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 48px 14px 18px;cursor:pointer;list-style:none}
+.sf-more > summary::-webkit-details-marker{display:none}
+.sf-more-title{font-weight:700;font-size:16px;color:var(--heading)}
+.sf-more-sub{font-size:14px;color:var(--text-3)}
+.sf-more .mp-chev{position:absolute;right:18px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--text-3);transform:rotate(90deg);transition:transform .2s}
+.sf-more[open] .mp-chev{transform:rotate(-90deg)}
+.sf-more > .form-grid{padding:6px 18px 20px}
+#page-log-session .class-off{display:none !important}
+.hw-body[hidden]{display:none}
+@media (max-width:1180px){ .admin-home .needs{order:-1} .cp-grid{grid-template-columns:1fr} }
+@media (max-width:640px){
+  .setup-list{padding:2px 22px 12px}
+  .setup-step{flex-wrap:wrap}
+  .setup-step .btn{margin-left:46px}
+  .st-les{display:none}
+  .card-head:has(.card-actions){flex-wrap:wrap}
+}
 /* ───────── Today, the lesson extras and the homework switch ───────── */
 .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:20px}
 .today[hidden]{display:none}
@@ -1807,7 +1857,7 @@ body:not(.has-homework) .homework-only{display:none !important}
   <symbol id="i-rub" viewBox="0 0 24 24"><path d="M21.9 12 19 14.9V19h-4.1L12 21.9 9.1 19H5v-4.1L2.1 12 5 9.1V5h4.1L12 2.1 14.9 5H19v4.1z"/><circle cx="12" cy="12" r="2.4" style="fill:var(--rub-dot,transparent);stroke:none"/></symbol>
   <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(0 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(90 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(180 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(270 12 12)"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 8.8V19a1.5 1.5 0 0 0 1.5 1.5h3.5v-6h3v6H17a1.5 1.5 0 0 0 1.5-1.5V8.8"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 14.4c2.2.7 3.6 2.8 4 5.6"/></symbol>
+  <symbol id="i-classes" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 14.4c2.2.7 3.6 2.8 4 5.6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6.5 7.5-6.5s6.9 2.5 7.5 6.5"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20.5h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z"/></symbol>
   <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2.5H20v19H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M9 7.5h7"/></symbol>
@@ -1860,15 +1910,17 @@ body:not(.has-homework) .homework-only{display:none !important}
       <span class="lk-tag">for Qur'an &amp; Arabic</span>
     </div>
     <nav class="nav" aria-label="Main">
-      <button class="nav-item staff-only" data-nav="dashboard" onclick="showPage('dashboard')"><svg class="ic"><use href="#i-home"/></svg><span>Dashboard</span></button>
+      <button class="nav-item staff-only" data-nav="dashboard" onclick="showPage('dashboard')"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+      <button class="nav-item staff-only admin-only" data-nav="classes" onclick="showPage('classes')"><svg class="ic"><use href="#i-classes"/></svg><span>Classes</span></button>
       <button class="nav-item" data-nav="students" onclick="showPage('students')"><svg class="ic"><use href="#i-users"/></svg><span>Students</span></button>
-      <button class="nav-item staff-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg><span>Take the register</span></button>
-      <button class="nav-item staff-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg><span>Record a lesson</span></button>
+      <button class="nav-item staff-only admin-only" data-nav="staff" onclick="showPage('staff')"><svg class="ic"><use href="#i-badge"/></svg><span>Teachers</span></button>
+      <button class="nav-item staff-only admin-only fees-only" data-nav="fees" onclick="showPage('fees')"><svg class="ic"><use href="#i-fees"/></svg><span>Fees</span></button>
+      <button class="nav-item staff-only teach-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg><span>Take the register</span></button>
+      <button class="nav-item staff-only teach-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg><span>Record a lesson</span></button>
+      <span class="nav-item nav-label admin-only" aria-hidden="true">Reports</span>
       <button class="nav-item" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg><span>Lesson history</span></button>
       <button class="nav-item homework-only" data-nav="homework" onclick="showPage('homework')"><svg class="ic"><use href="#i-homework"/></svg><span>Homework</span></button>
       <button class="nav-item staff-only hifz-only" data-nav="targets" onclick="showPage('targets')"><svg class="ic"><use href="#i-target"/></svg><span>Targets</span></button>
-      <button class="nav-item staff-only admin-only" data-nav="staff" onclick="showPage('staff')"><svg class="ic"><use href="#i-badge"/></svg><span>Staff and classes</span></button>
-      <button class="nav-item staff-only admin-only fees-only" data-nav="fees" onclick="showPage('fees')"><svg class="ic"><use href="#i-fees"/></svg><span>Fees</span></button>
     </nav>
     <div class="side-foot">
       <div class="theme-switch" role="group" aria-label="Appearance">
@@ -1891,7 +1943,7 @@ body:not(.has-homework) .homework-only{display:none !important}
       <span class="tb-name">Horizons<span class="tb-rest"> Madrassah</span></span>
     </div>
     <div class="tb-actions">
-      <button class="btn btn-accent btn-sm staff-only" onclick="showPage('log-session')"><svg class="ic"><use href="#i-plus"/></svg>Record</button>
+      <button class="btn btn-accent btn-sm staff-only teach-only" onclick="showPage('log-session')"><svg class="ic"><use href="#i-plus"/></svg>Record</button>
     </div>
   </header>
 
@@ -1907,9 +1959,10 @@ body:not(.has-homework) .homework-only{display:none !important}
             <h1 class="hero-title">As-salāmu ‘alaykum</h1>
             <p class="hero-sub" id="hero-sub"></p>
             <div class="hero-actions">
-              <button class="btn btn-accent" onclick="showPage('log-session')"><svg class="ic"><use href="#i-plus"/></svg>Record a lesson</button>
-              <button class="btn btn-dark" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg>Take the register</button>
-              <button class="btn btn-dark admin-only" onclick="showPage('staff')"><svg class="ic"><use href="#i-badge"/></svg>Staff and classes</button>
+              <button class="btn btn-accent teach-only" onclick="showPage('log-session')"><svg class="ic"><use href="#i-plus"/></svg>Record a lesson</button>
+              <button class="btn btn-dark teach-only" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg>Take the register</button>
+              <button class="btn btn-accent admin-only" onclick="showPage('classes')"><svg class="ic"><use href="#i-classes"/></svg>Classes</button>
+              <button class="btn btn-dark admin-only" onclick="openStudentForm()"><svg class="ic"><use href="#i-plus"/></svg>Add a student</button>
             </div>
           </div>
           <figure class="hero-verse">
@@ -1918,7 +1971,11 @@ body:not(.has-homework) .homework-only{display:none !important}
           </figure>
         </div>
 
-        <div id="admin-notice"></div>
+        <section class="card setup admin-only" id="setup" aria-label="Get your school ready" hidden></section>
+        <div class="dash-grid admin-home admin-only">
+          <section class="card" id="school-today" aria-label="Today's classes" hidden></section>
+          <section class="card needs" id="needs" aria-label="Needs you" hidden></section>
+        </div>
         <section class="today" id="today" aria-label="Your classes today" hidden></section>
         <section class="kpis" id="kpis" aria-label="The week at a glance"></section>
 
@@ -1946,6 +2003,7 @@ body:not(.has-homework) .homework-only{display:none !important}
             <label class="filter staff-only" id="student-class-wrap" hidden><span>Class</span><select id="student-class-filter" class="input" onchange="renderStudentList()"></select></label>
             <button class="btn btn-ghost staff-only hifz-only" onclick="showPage('targets')"><svg class="ic"><use href="#i-target"/></svg>Targets</button>
             <button class="btn btn-ghost admin-only fees-only" onclick="showPage('fees')"><svg class="ic"><use href="#i-fees"/></svg>Fees</button>
+            <button class="btn btn-ghost admin-only" onclick="shareSignupLink()"><svg class="ic"><use href="#i-mail"/></svg>Share the sign up link</button>
             <button class="btn btn-accent staff-only" onclick="openStudentForm()"><svg class="ic"><use href="#i-plus"/></svg>Add a student</button>
           </div>
         </header>
@@ -2095,8 +2153,8 @@ body:not(.has-homework) .homework-only{display:none !important}
             </div>
             <p class="hw-last" id="hw-last" hidden></p>
             <div class="form-grid hw-body" id="hw-body" hidden>
-              <div class="field full hifz-only"><span class="label">Memorise</span><div class="ayah-range" id="hwm-range"></div></div>
-              <div class="field full hifz-only"><span class="label">Revise</span><div class="ayah-range" id="hwr-range"></div></div>
+              <div class="field full hifz-only" id="hw-mem-wrap"><span class="label">Memorise</span><div class="ayah-range" id="hwm-range"></div></div>
+              <div class="field full hifz-only" id="hw-rev-wrap"><span class="label">Revise</span><div class="ayah-range" id="hwr-range"></div></div>
               <div class="field qaidah-only" id="hw-qd-wrap" hidden><label for="hw-qd-pages">Qa’idah pages</label><input type="number" id="hw-qd-pages" class="input" inputmode="decimal" min="0" max="60" step="0.5" placeholder="e.g. 2"></div>
               <div class="field qaidah-only" id="hw-qd-place-wrap" hidden><label for="hw-qd-place">Qa’idah, up to</label><input type="text" id="hw-qd-place" class="input" dir="auto" maxlength="200" placeholder="e.g. The end of lesson 7"></div>
               <div class="field"><label for="hw-due">Due</label><input type="date" id="hw-due" class="input"></div>
@@ -2205,28 +2263,67 @@ body:not(.has-homework) .homework-only{display:none !important}
         <section class="card tg-card"><div id="tg-table"></div></section>
       </section>
 
+      <section class="page" id="page-classes">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">Classes</h1>
+            <p class="page-sub">Each class, who teaches it, and what it covers.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-accent" onclick="openClassForm()"><svg class="ic"><use href="#i-plus"/></svg>Add a class</button>
+          </div>
+        </header>
+        <div class="class-grid" id="class-grid"></div>
+      </section>
+
+      <section class="page" id="page-class">
+        <button class="link-btn back-link" onclick="showPage('classes')"><svg class="ic"><use href="#i-arrow-left"/></svg>All classes</button>
+        <header class="page-head">
+          <div>
+            <h1 class="page-title" id="cp-name"></h1>
+            <p class="page-sub" id="cp-sub"></p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" onclick="openRegisterFor(state.classId)"><svg class="ic"><use href="#i-register"/></svg>Take the register</button>
+            <button class="btn btn-ghost" onclick="openClassForm(state.classId)"><svg class="ic"><use href="#i-pen"/></svg>Edit class</button>
+            <button class="btn btn-quiet btn-icon" onclick="removeClass(state.classId)" aria-label="Remove this class" title="Remove this class"><svg class="ic"><use href="#i-trash"/></svg></button>
+          </div>
+        </header>
+        <div class="cp-grid">
+          <section class="card">
+            <div class="card-head"><h2 class="card-title">What this class covers</h2></div>
+            <p class="note-text cp-note" id="cp-subjects-note"></p>
+            <div class="pick-list cp-subjects" id="cp-subjects" onchange="saveClassSubjects()"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2 class="card-title">Teacher</h2><button class="link-btn" onclick="openClassTeachers()">Change<svg class="ic"><use href="#i-chev"/></svg></button></div>
+            <div class="list" id="cp-teachers"></div>
+          </section>
+        </div>
+        <section class="card" style="margin-top:20px">
+          <div class="card-head"><h2 class="card-title">Students</h2>
+            <div class="card-actions"><button class="btn btn-ghost btn-sm" onclick="addExistingToClass()">Add someone already here</button><button class="btn btn-primary btn-sm" onclick="openStudentForm(null, state.classId)"><svg class="ic"><use href="#i-plus"/></svg>Add a new student</button></div></div>
+          <div class="list" id="cp-students"></div>
+        </section>
+      </section>
+
       <section class="page" id="page-staff">
         <header class="page-head">
           <div>
-            <h1 class="page-title">Staff and classes</h1>
-            <p class="page-sub">Approve new teachers, and choose who teaches each class.</p>
+            <h1 class="page-title">Teachers</h1>
+            <p class="page-sub">Add your teachers and choose their classes. Each teacher only sees their own classes.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-accent" onclick="openTeacherForm()"><svg class="ic"><use href="#i-plus"/></svg>Add a teacher</button>
           </div>
         </header>
-        <section class="card">
-          <div class="card-head"><h2 class="card-title">Waiting for approval</h2><span class="card-note" id="req-note"></span></div>
+        <section class="card" id="req-card" style="margin-bottom:20px" hidden>
+          <div class="card-head"><h2 class="card-title">Asking for access</h2><span class="card-note" id="req-note"></span></div>
           <div class="list" id="req-list"></div>
         </section>
-        <section class="card" style="margin-top:20px">
-          <div class="card-head"><h2 class="card-title">Teachers</h2><span class="card-note">Each sees only their own classes</span></div>
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">Your teachers</h2><span class="card-note">Each sees only their own classes</span></div>
           <div class="list" id="teacher-list"></div>
-        </section>
-        <section class="card" style="margin-top:20px">
-          <div class="card-head"><h2 class="card-title">Classes</h2></div>
-          <div class="list" id="class-list"></div>
-          <div class="class-add">
-            <input type="text" id="new-class-name" class="input" placeholder="New class name, for example Juz 29 hifz" onkeydown="if (event.key === 'Enter') createClass()">
-            <button class="btn btn-primary" onclick="createClass()"><svg class="ic"><use href="#i-plus"/></svg>Add class</button>
-          </div>
         </section>
       </section>
 
@@ -2265,9 +2362,11 @@ body:not(.has-homework) .homework-only{display:none !important}
 
   <nav class="tabbar" aria-label="Main">
     <button class="tab staff-only" data-nav="dashboard" onclick="showPage('dashboard')"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+    <button class="tab staff-only admin-only" data-nav="classes" onclick="showPage('classes')"><svg class="ic"><use href="#i-classes"/></svg>Classes</button>
     <button class="tab" data-nav="students" onclick="showPage('students')"><svg class="ic"><use href="#i-users"/></svg>Students</button>
-    <button class="tab staff-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg>Register</button>
-    <button class="tab staff-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg>Record</button>
+    <button class="tab staff-only teacher-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg>Register</button>
+    <button class="tab staff-only teacher-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg>Record</button>
+    <button class="tab staff-only admin-only" data-nav="staff" onclick="showPage('staff')"><svg class="ic"><use href="#i-badge"/></svg>Teachers</button>
     <button class="tab" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg>History</button>
   </nav>
 </div>
@@ -2284,18 +2383,22 @@ body:not(.has-homework) .homework-only{display:none !important}
         <div class="form-section">About the student</div>
         <div class="field full"><label for="sf-name">Full name <span class="req">*</span></label><input type="text" id="sf-name" class="input" autocomplete="off"></div>
         <div class="field full" id="sf-class-field"><label for="sf-class">Class <span class="req">*</span></label><select id="sf-class" class="input"></select></div>
-        <div class="field"><label for="sf-dob">Date of birth</label><input type="date" id="sf-dob" class="input"></div>
-        <div class="field"><label for="sf-start">Start date</label><input type="date" id="sf-start" class="input"></div>
         <div class="field full qaidah-only"><label for="sf-stage">Reading from</label><select id="sf-stage" class="input" onchange="stageChanged()"><option value="quran">The Qur’an</option><option value="qaidah">The Qa’idah, before moving on to the Qur’an</option></select></div>
-        <div class="field full"><label for="sf-level" id="sf-level-label">Where they are in the Qur'an</label><input type="text" id="sf-level" class="input" dir="auto" placeholder="e.g. Confident with Juz 30, starting Juz 29"></div>
-        <div class="field full"><label for="sf-targets">Starting targets</label><textarea id="sf-targets" class="input short" dir="auto" placeholder="What are they aiming for to begin with?"></textarea></div>
 
-        <div class="form-section">Main contact<span>The parent or guardian staff should call first.</span></div>
-        <div class="field"><label for="sf-contact-name">Name <span class="req">*</span></label><input type="text" id="sf-contact-name" class="input" autocomplete="off"></div>
-        <div class="field"><label for="sf-contact-rel">Relationship to the child</label><input type="text" id="sf-contact-rel" class="input" list="relationships" placeholder="e.g. Mother"></div>
-        <div class="field"><label for="sf-contact-phone">Phone <span class="req">*</span></label><input type="tel" id="sf-contact-phone" class="input" autocomplete="off"></div>
+        <div class="form-section">Parent or guardian<span>Who staff should call first. A phone number or an email is enough.</span></div>
+        <div class="field full"><label for="sf-contact-name">Name <span class="req">*</span></label><input type="text" id="sf-contact-name" class="input" autocomplete="off"></div>
+        <div class="field"><label for="sf-contact-phone">Phone</label><input type="tel" id="sf-contact-phone" class="input" autocomplete="off"></div>
         <div class="field"><label for="sf-contact-email">Email</label><input type="email" id="sf-contact-email" class="input" autocomplete="off"></div>
         <div class="field full" id="sf-access-field"><label class="check"><input type="checkbox" id="sf-parent-access" checked><span>Let this contact follow the child's progress in the parent portal, using the email above</span></label></div>
+      </div>
+      <details class="sf-more" id="sf-more">
+        <summary><span class="sf-more-title">More details</span><span class="sf-more-sub">Date of birth, address, emergency contact, health and consent. Add them now or later.</span><svg class="ic mp-chev"><use href="#i-chev"/></svg></summary>
+        <div class="form-grid">
+        <div class="field"><label for="sf-dob">Date of birth</label><input type="date" id="sf-dob" class="input"></div>
+        <div class="field"><label for="sf-start">Start date</label><input type="date" id="sf-start" class="input"></div>
+        <div class="field full"><label for="sf-level" id="sf-level-label">Where they are in the Qur'an</label><input type="text" id="sf-level" class="input" dir="auto" placeholder="e.g. Confident with Juz 30, starting Juz 29"></div>
+        <div class="field full"><label for="sf-targets">Starting targets</label><textarea id="sf-targets" class="input short" dir="auto" placeholder="What are they aiming for to begin with?"></textarea></div>
+        <div class="field full"><label for="sf-contact-rel">Parent's relationship to the child</label><input type="text" id="sf-contact-rel" class="input" list="relationships" placeholder="e.g. Mother"></div>
 
         <div class="form-section">Home address</div>
         <div class="field full"><label for="sf-address">Address</label><textarea id="sf-address" class="input short" autocomplete="off"></textarea></div>
@@ -2318,12 +2421,55 @@ body:not(.has-homework) .homework-only{display:none !important}
 
         <div class="form-section">Background notes<span>For staff only. Parents never see these.</span></div>
         <div class="field full"><label for="sf-notes" class="sr-label">Background notes</label><textarea id="sf-notes" class="input short" dir="auto" placeholder="Anything else worth knowing about them"></textarea></div>
-      </div>
+        </div>
+      </details>
       <datalist id="relationships"><option value="Mother"><option value="Father"><option value="Guardian"><option value="Grandparent"><option value="Aunt"><option value="Uncle"><option value="Older sibling"><option value="Carer"></datalist>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('modal-add-student')">Cancel</button>
       <button class="btn btn-primary" id="sf-save" onclick="saveStudentForm()">Add student</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD OR EDIT A CLASS -->
+<div class="modal-overlay" id="modal-class">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+    <div class="modal-head">
+      <div><h3 class="modal-title" id="cf-title">Add a class</h3><p class="modal-sub">Give it a name, choose who teaches it, and tick what it covers.</p></div>
+      <button class="icon-close" onclick="closeModal('modal-class')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field full"><label for="cf-name">Class name <span class="req">*</span></label><input type="text" id="cf-name" class="input" maxlength="80" autocomplete="off" placeholder="For example, Juz Amma hifz" onkeydown="if (event.key === 'Enter') saveClassForm()"></div>
+        <div class="field full"><span class="label">Who teaches it</span><div class="pick-list" id="cf-teachers"></div></div>
+        <div class="field full"><span class="label">What it covers</span><p class="field-note">Teachers in this class only see these when they record a lesson or give homework. Leave them all unticked to show everything.</p><div class="pick-list" id="cf-subjects"></div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-class')">Cancel</button>
+      <button class="btn btn-primary" id="cf-save" onclick="saveClassForm()">Add class</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD A TEACHER -->
+<div class="modal-overlay" id="modal-teacher">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tf-title">
+    <div class="modal-head">
+      <div><h3 class="modal-title" id="tf-title">Add a teacher</h3><p class="modal-sub">We’ll email them a link to set a password. They’ll see only the classes you tick.</p></div>
+      <button class="icon-close" onclick="closeModal('modal-teacher')" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field full"><label for="tf-name">Their name <span class="req">*</span></label><input type="text" id="tf-name" class="input" autocomplete="off" maxlength="120"></div>
+        <div class="field full"><label for="tf-email">Their email <span class="req">*</span></label><input type="email" id="tf-email" class="input" autocomplete="off" maxlength="200"></div>
+        <div class="field full"><span class="label">Their classes</span><div class="pick-list" id="tf-classes"></div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-teacher')">Cancel</button>
+      <button class="btn btn-primary" id="tf-save" onclick="saveTeacherForm()"><svg class="ic"><use href="#i-mail"/></svg>Add and email them</button>
     </div>
   </div>
 </div>
@@ -2690,6 +2836,7 @@ const GOOGLE_CLIENT_ID = '';
 // What this school uses: Arabic and Islamic studies in lessons, the Fees page, hifz tracking and targets,
 // Qa'idah in lessons, and fee reminders by email and WhatsApp
 const FEATURES = { subjects: true, fees: true, hifz: true, qaidah: true, reminders: false, homework: true };
+const JOIN_PANE = ({ family: 'register', teacher: 'request' })[new URLSearchParams(location.search).get('join')] || '';   // arrived from a sign up link
 const RECOVERY_LINK = location.hash.includes('type=recovery');   // arrived from a password reset email
 // When an emailed link has expired or was already used, Supabase sends people
 // back with the reason in the address. Keep it so the welcome page can say so.
@@ -2882,9 +3029,12 @@ const PART_NAMES = { qaidah: 'Qa’idah', book: 'Memorisation', repeat: 'Revisio
 function shapeLessonForm() {
   const details = $('more-parts'); if (!details) return;
   const stack = details.parentNode, more = $('more-stack');
-  const main = LESSON_MAIN[onQaidah(getStudent($('session-student').value)) ? 'qaidah' : 'quran'];
+  const st = getStudent($('session-student').value), open = openSubjects(st), allowed = studentSubjects(st);
+  const main = open ? ['calendar', ...CLASS_PARTS.filter(s => open.includes(s.k)).map(s => s.part), 'homework', 'heart'] : LESSON_MAIN[onQaidah(st) ? 'qaidah' : 'quran'];
+  // A part the class doesn't cover isn't shown at all
+  const off = new Set(allowed ? CLASS_PARTS.filter(s => !allowed.includes(s.k)).map(s => s.part) : []);
   const cards = LESSON_ORDER.map(k => document.querySelector(`#page-log-session [data-part="${k}"]`)).filter(Boolean);
-  cards.forEach(c => (main.includes(c.dataset.part) ? stack.insertBefore(c, details) : more.appendChild(c)));
+  cards.forEach(c => { c.classList.toggle('class-off', off.has(c.dataset.part)); (main.includes(c.dataset.part) ? stack.insertBefore(c, details) : more.appendChild(c)); });
   const extras = cards.filter(c => !main.includes(c.dataset.part) && getComputedStyle(c).display !== 'none');
   details.hidden = !extras.length;
   $('more-names').textContent = extras.map(c => PART_NAMES[c.dataset.part]).filter(Boolean).join(', ');
@@ -3225,7 +3375,7 @@ function showPage(id) {
   closeMenu();
   state.currentPage = id;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
-  const navKey = id === 'student-profile' ? 'students' : id;
+  const navKey = id === 'student-profile' ? 'students' : id === 'class' ? 'classes' : id;
   document.querySelectorAll('[data-nav]').forEach(b => {
     const on = b.dataset.nav === navKey;
     b.classList.toggle('active', on);
@@ -3236,7 +3386,9 @@ function showPage(id) {
   if (id === 'log-session') renderStudentSelects();
   if (id === 'history') { renderStudentSelects(); renderHistory(); }
   if (id === 'register') { renderRegisterControls(); loadRegister(); }
-  if (id === 'staff') { state.renamingClass = null; renderStaff(); }
+  if (id === 'staff') renderStaff();
+  if (id === 'classes') renderClasses();
+  if (id === 'class') renderClassPage();
   if (id === 'fees') renderFees();
   if (id === 'targets') renderTargets();
   if (id === 'homework') renderHomework();
@@ -3300,6 +3452,7 @@ function drawHeroOnce() {
   setTimeout(() => { hero.classList.remove('drawn'); hero.classList.add('static'); }, 3200);
 }
 function renderMe() {
+  if (state.role === 'admin') document.querySelector('.nav-item[data-nav="dashboard"] span').textContent = 'Home';
   if (state.role === 'teacher') {
     document.querySelector('.nav-item[data-nav="dashboard"] span').textContent = 'Today';
     document.querySelector('.tab[data-nav="dashboard"]').lastChild.textContent = 'Today';
@@ -3314,6 +3467,8 @@ function renderAll() {
   renderRegistrations();
   renderDashboard(); renderStudentSelects(); renderStudentList(); renderHistory();
   if (state.role === 'admin') renderStaff();
+  if (state.currentPage === 'classes') renderClasses();
+  if (state.currentPage === 'class') renderClassPage();
   if (state.currentPage === 'student-profile' && state.currentStudentId) viewStudent(state.currentStudentId, true);
   if (state.currentPage === 'targets') renderTargets();
   if (state.currentPage === 'homework') renderHomework();
@@ -3341,17 +3496,8 @@ function renderDashboard() {
       ? `There are ${plural(nS, 'student')} across ${plural(nC, 'class', 'classes')}, ${week}`
       : `You're teaching ${plural(nS, 'student')}, ${week}`;
 
-  // Things waiting for the admin
-  const notes = [];
-  if (state.role === 'admin') {
-    const waiting = state.requests.length;
-    if (waiting) notes.push(`<div class="notice"><span class="notice-text">${ic('badge')}${waiting === 1 ? '1 teacher is' : `${waiting} teachers are`} waiting for approval</span><button class="btn btn-primary btn-sm" onclick="showPage('staff')">Review</button></div>`);
-    const loose = state.students.filter(st => !classIdsOf(st.id).length).length;
-    const regs = state.registrations.length;
-    if (regs) notes.push(`<div class="notice"><span class="notice-text">${ic('home')}${regs === 1 ? '1 new family has' : `${regs} new families have`} registered</span><button class="btn btn-primary btn-sm" onclick="showRegistrations()">Review</button></div>`);
-    if (loose) notes.push(`<div class="notice"><span class="notice-text">${ic('users')}${loose === 1 ? '1 student isn’t' : `${loose} students aren’t`} in a class yet</span><button class="btn btn-ghost btn-sm" onclick="showStudentsInClass('__none')">See who</button></div>`);
-  }
-  $('admin-notice').innerHTML = notes.join('');
+  // Things waiting for the admin, getting set up, and every class today
+  renderSetup(); renderNeeds(); renderSchoolToday();
 
   renderKpis();
   renderToday();
@@ -3400,6 +3546,7 @@ function renderToday() {
   const ids = state.role === 'parent' ? [] : myClassIds();
   box.hidden = !ids.length;
   document.body.classList.toggle('teacher-today', !!ids.length && state.role === 'teacher');
+  document.body.classList.toggle('teaches', !!ids.length);
   if (!ids.length) { box.innerHTML = ''; return; }
   const today = localISO();
   box.innerHTML = ids.map(classById).sort((a, b) => a.name.localeCompare(b.name)).map(c => {
@@ -3433,6 +3580,286 @@ function renderToday() {
       <div class="td-list">${rows}</div>
     </section>`;
   }).join('');
+}
+
+
+// ════════ Headteacher journey (December 2026) ════════
+// What a class covers. Teachers in that class only see these parts on the lesson form and in homework.
+const CLASS_PARTS = [
+  { k: 'qaidah',  label: 'Qa’idah',         part: 'qaidah',  on: () => FEATURES.qaidah },
+  { k: 'mem',     label: 'Memorisation',    part: 'book',    on: () => true },
+  { k: 'rev',     label: 'Revision',        part: 'repeat',  on: () => true },
+  { k: 'rec',     label: 'Tilawah',         part: 'mic',     on: () => true },
+  { k: 'arabic',  label: 'Arabic',          part: 'arabic',  on: () => FEATURES.subjects },
+  { k: 'islamic', label: 'Islamic studies', part: 'islamic', on: () => FEATURES.subjects }
+];
+const subjectOptions = () => CLASS_PARTS.filter(s => s.on());
+const classSubjects = c => c && Array.isArray(c.subjects) && c.subjects.length ? c.subjects : null;
+const subjectLabel = k => (CLASS_PARTS.find(s => s.k === k) || {}).label || k;
+// Before the update that adds them, classes still load without what they cover
+async function loadClasses() {
+  const q = cols => db.from('classes').select(cols).eq('org_id', state.orgId).eq('archived', false).order('name');
+  const r = await q('id, name, subjects');
+  state.subjectsOn = !r.error;
+  return r.error ? q('id, name') : r;
+}
+// Everything this child's classes cover, or null when any of them hasn't been set up (then everything shows).
+// A teacher goes by the classes they teach the child in.
+function studentSubjects(st) {
+  if (!st || state.role === 'parent') return null;
+  let ids = classIdsOf(st.id);
+  const mine = state.role === 'teacher' ? myClassIds() : [];
+  if (mine.length && ids.some(id => mine.includes(id))) ids = ids.filter(id => mine.includes(id));
+  if (!ids.length) return null;
+  const out = new Set();
+  for (const id of ids) { const s = classSubjects(classById(id)); if (!s) return null; s.forEach(k => out.add(k)); }
+  const res = CLASS_PARTS.map(s => s.k).filter(k => out.has(k) && subjectOptions().some(s => s.k === k));
+  return res.length ? res : null;
+}
+// The parts that stay open for this child. A class with both the Qa'idah and the Qur'an opens the one that fits them.
+function openSubjects(st) {
+  const allowed = studentSubjects(st); if (!allowed) return null;
+  const quran = ['mem', 'rev'];
+  if (allowed.includes('qaidah') && allowed.some(k => quran.includes(k))) return allowed.filter(k => onQaidah(st) ? !quran.includes(k) : k !== 'qaidah');
+  return allowed;
+}
+const subjectPicks = now => subjectOptions().map(s => `<label class="pick"><input type="checkbox" value="${s.k}" ${now.includes(s.k) ? 'checked' : ''}>${s.label}</label>`).join('');
+const subjectChips = c => { const s = classSubjects(c); return s ? CLASS_PARTS.map(p => p.k).filter(k => s.includes(k)).map(k => `<span class="chip">${esc(subjectLabel(k))}</span>`).join('') : '<span class="chip">Everything, not set up yet</span>'; };
+const staffChoices = () => [...state.members].sort((a, b) => (a.display_name || a.email || '').localeCompare(b.display_name || b.email || ''))
+  .map(m => ({ id: m.user_id, name: (m.display_name || m.email) + (state.me && m.user_id === state.me.user_id ? ' (you)' : '') }));
+const NEEDS_UPDATE = 'To save what a class covers, run quran-portal-update-13.sql in Supabase first.';
+
+// ── Home for the admin: getting set up, Today's classes, and what needs them ──
+function setupSteps() {
+  const others = state.members.filter(m => !state.me || m.user_id !== state.me.user_id).length + state.invites.length;
+  const steps = [
+    { done: state.classes.length > 0, title: 'Add your classes', sub: 'Name each class and tick what it covers.', btn: 'Add a class', go: "showPage('classes');openClassForm()" },
+    { done: others > 0, title: 'Add your teachers', sub: 'They’ll get an email to set a password.', btn: 'Add a teacher', go: "showPage('staff');openTeacherForm()" },
+    { done: state.students.length > 0, title: 'Add your students', sub: 'One at a time, or send families the sign up link.', btn: 'Add students', go: "showPage('students')" }
+  ];
+  if (FEATURES.hifz && !state.tgMissing) steps.push({ done: (state.halfTerms || []).length > 0, title: 'Set your term dates', sub: 'So targets know when each half term starts and ends.', btn: 'Set term dates', go: "showPage('targets');openHalfTerms()" });
+  return steps;
+}
+const SETUP_KEY = INSTITUTE + '-setup-hidden';
+function hideSetup() { try { localStorage.setItem(SETUP_KEY, '1'); } catch (e) {} renderSetup(); toast('Hidden. Everything is still in the menu.'); }
+function renderSetup() {
+  const box = $('setup'); if (!box) return;
+  const steps = state.role === 'admin' ? setupSteps() : [], left = steps.filter(s => !s.done).length;
+  let hidden = false; try { hidden = localStorage.getItem(SETUP_KEY) === '1'; } catch (e) {}
+  box.hidden = !left || hidden;
+  if (box.hidden) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="card-head"><div><h2 class="card-title">Get your school ready</h2><p class="card-note">${steps.length - left} of ${steps.length} done</p></div><button class="link-btn" onclick="hideSetup()">Hide this</button></div>
+    <ol class="setup-list">${steps.map((s, i) => `<li class="setup-step${s.done ? ' done' : ''}">
+      <span class="setup-num">${s.done ? ic('check') : i + 1}</span>
+      <span class="row-main"><span class="row-title">${s.title}</span><span class="row-sub">${s.done ? 'Done' : s.sub}</span></span>
+      ${s.done ? '' : `<button class="btn btn-primary btn-sm" onclick="${s.go}">${s.btn}</button>`}
+    </li>`).join('')}</ol>`;
+}
+function renderNeeds() {
+  const box = $('needs'); if (!box) return;
+  if (state.role !== 'admin') { box.hidden = true; box.innerHTML = ''; return; }
+  const items = [];
+  const add = (icon, text, btn, go) => items.push(`<div class="need">${ic(icon)}<span class="need-text">${text}</span><button class="btn btn-ghost btn-sm" onclick="${go}">${btn}</button></div>`);
+  const asks = state.requests.length;
+  if (asks) add('badge', asks === 1 ? '1 teacher is asking for access' : `${asks} teachers are asking for access`, 'Review', "showPage('staff')");
+  const regs = state.registrations.length;
+  if (regs) add('home', regs === 1 ? '1 new family has registered' : `${regs} new families have registered`, 'Review', 'showRegistrations()');
+  const loose = state.students.filter(st => !classIdsOf(st.id).length).length;
+  if (loose) add('users', loose === 1 ? '1 student isn’t in a class yet' : `${loose} students aren’t in a class yet`, 'See who', "showStudentsInClass('__none')");
+  const bare = state.classes.filter(c => !state.classTeachers.some(ct => ct.class_id === c.id));
+  if (bare.length) add('classes', bare.length === 1 ? `${esc(bare[0].name)} has no teacher yet` : `${bare.length} classes have no teacher yet`, 'Choose', bare.length === 1 ? `openClass('${bare[0].id}')` : "showPage('classes')");
+  // Fees are only mentioned once the first week of the month has gone
+  if (FEATURES.fees && new Date().getDate() > 7) {
+    const key = monthKey(), unpaid = state.students.filter(st => !feeFor(st.id, key)).length;
+    if (unpaid) add('fees', `${unpaid === 1 ? '1 student hasn’t' : `${unpaid} students haven’t`} paid for ${monthLabel(key, { month: 'long' })} yet`, 'See fees', 'openFees()');
+  }
+  box.hidden = false;
+  box.innerHTML = `<div class="card-head"><h2 class="card-title">Needs you</h2></div>` +
+    (items.length ? `<div class="list">${items.join('')}</div>` : '<p class="note-text">Nothing needs you right now.</p>');
+}
+function renderSchoolToday() {
+  const box = $('school-today'); if (!box) return;
+  if (state.role !== 'admin' || !state.classes.length) { box.hidden = true; box.innerHTML = ''; return; }
+  const today = localISO();
+  const rows = [...state.classes].sort((a, b) => a.name.localeCompare(b.name)).map(c => {
+    const kids = studentsInClass(c.id), marks = kids.map(k => markFor(c.id, k.id, today));
+    const taken = kids.length && marks.every(Boolean), away = marks.filter(m => m === 'absent').length;
+    const done = kids.filter(k => state.sessions.some(s => s.studentId === k.id && s.date === today)).length;
+    const t = teachersOfClass(c.id);
+    const reg = !kids.length ? '<span class="st-tag">No students yet</span>'
+      : taken ? `<span class="st-tag ok">${ic('check')}Register taken${away ? `, ${away} absent` : ''}</span>` : '<span class="st-tag">No register yet</span>';
+    return `<div class="row st-row" role="button" tabindex="0" onclick="openClass('${c.id}')" onkeydown="if (event.key === 'Enter') openClass('${c.id}')">
+      <span class="row-main"><span class="row-title">${esc(c.name)}</span><span class="row-sub">${t.length ? esc(t.join(', ')) : 'No teacher yet'}</span></span>
+      ${reg}${kids.length ? `<span class="st-les">${done} of ${plural(kids.length, 'lesson')}</span>` : ''}${ic('chev', 'chev')}
+    </div>`;
+  });
+  box.hidden = false;
+  box.innerHTML = `<div class="card-head"><h2 class="card-title">Today’s classes</h2><span class="card-note">${formatDate(today, { weekday: 'long', day: 'numeric', month: 'long' })}</span></div><div class="list">${rows.join('')}</div>`;
+}
+
+// ── Classes ──
+function openClass(id) { state.classId = id; showPage('class'); }
+function renderClasses() {
+  const el = $('class-grid'); if (!el) return;
+  if (!state.classes.length) {
+    el.innerHTML = `<div class="card" style="grid-column:1/-1">${emptyState('No classes yet', 'Add your first class, choose who teaches it, and tick what it covers.', `<button class="btn btn-primary" onclick="openClassForm()">${ic('plus')}Add a class</button>`)}</div>`;
+    return;
+  }
+  el.innerHTML = [...state.classes].sort((a, b) => a.name.localeCompare(b.name)).map(c => {
+    const t = teachersOfClass(c.id), n = studentsInClass(c.id).length;
+    return `<article class="card class-card" role="button" tabindex="0" onclick="openClass('${c.id}')" onkeydown="if (event.key === 'Enter') openClass('${c.id}')">
+      <h3>${esc(c.name)}</h3>
+      <p class="cc-who">${t.length ? `With ${esc(t.join(' and '))}` : '<span class="chip warn">No teacher yet</span>'}, ${plural(n, 'student')}</p>
+      <div class="chips">${subjectChips(c)}</div>
+    </article>`;
+  }).join('') + `<button class="add-card" onclick="openClassForm()"><span class="plus">${ic('plus')}</span>Add a class</button>`;
+}
+function renderClassPage() {
+  const c = classById(state.classId);
+  if (!c) { showPage('classes'); return; }
+  const kids = studentsInClass(c.id), t = state.classTeachers.filter(ct => ct.class_id === c.id).map(ct => state.members.find(m => m.user_id === ct.user_id)).filter(Boolean);
+  const last = (state.recentAttendance || []).filter(r => r.class_id === c.id).map(r => r.register_date).sort().pop();
+  $('cp-name').textContent = c.name;
+  $('cp-sub').textContent = `${plural(kids.length, 'student')}. ${last ? `Register last taken ${relDate(last, true)}.` : 'No register taken in the last eight weeks.'}`;
+  const s = classSubjects(c);
+  $('cp-subjects-note').textContent = s ? 'Teachers in this class only see these when they record a lesson or give homework.'
+    : 'Nothing is ticked yet, so teachers see every part. Tick what this class covers to keep their lesson form short.';
+  $('cp-subjects').innerHTML = subjectPicks(s || []);
+  $('cp-teachers').innerHTML = t.length ? t.map(m => `<div class="staff-row">${avatar(m.display_name || m.email || '?')}<div class="staff-main"><span class="row-title">${esc(m.display_name || m.email)}</span><span class="row-sub">${esc(m.email || '')}</span></div></div>`).join('')
+    : `<p class="note-text empty" style="margin:6px 0 18px">No teacher yet.</p>`;
+  $('cp-students').innerHTML = kids.length ? kids.map(k => {
+    const last = studentStats(k.id).last;
+    return `<div class="row" role="button" tabindex="0" onclick="viewStudent('${k.id}')">
+      ${avatar(k.name)}
+      <span class="row-main"><span class="row-title">${esc(k.name)}</span><span class="row-sub">${onQaidah(k) ? 'On the Qa’idah, ' + (last ? `last lesson ${relDate(last.date, true)}` : 'no lessons yet') : last ? `Last lesson ${relDate(last.date, true)}` : 'No lessons yet'}</span></span>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();moveStudent('${k.id}')">Move</button>
+    </div>`;
+  }).join('') : '<p class="note-text empty" style="margin:6px 0 18px">Nobody in this class yet.</p>';
+}
+async function saveClassSubjects() {
+  const c = classById(state.classId); if (!c) return;
+  const chosen = [...document.querySelectorAll('#cp-subjects input:checked')].map(i => i.value);
+  if (!state.subjectsOn) { toast(NEEDS_UPDATE, 'warn'); renderClassPage(); return; }
+  const subjects = chosen.length ? chosen : null;
+  const { error } = await db.from('classes').update({ subjects }).eq('id', c.id);
+  if (error) { toast(error.message, 'warn'); renderClassPage(); return; }
+  c.subjects = subjects;
+  renderClassPage();
+  toast(subjects ? `Saved. ${c.name} covers ${subjects.map(subjectLabel).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `Saved. ${c.name} shows everything`);
+}
+function openClassForm(id) {
+  const c = id ? classById(id) : null;
+  state.editingClassId = c ? c.id : null;
+  $('cf-title').textContent = c ? `Edit ${c.name}` : 'Add a class';
+  $('cf-save').innerHTML = c ? `${ic('check')}Save changes` : `${ic('plus')}Add class`;
+  $('cf-name').value = c ? c.name : '';
+  const now = c ? state.classTeachers.filter(ct => ct.class_id === c.id).map(ct => ct.user_id) : [];
+  $('cf-teachers').innerHTML = staffChoices().map(m => `<label class="pick"><input type="checkbox" value="${m.id}" ${now.includes(m.id) ? 'checked' : ''}>${esc(m.name)}</label>`).join('');
+  $('cf-subjects').innerHTML = subjectPicks((c && classSubjects(c)) || []);
+  openModal('modal-class');
+  setTimeout(() => $('cf-name').focus(), 60);
+}
+function saveClassForm() { return once('class', $('cf-save'), saveClassFormNow); }
+async function saveClassFormNow() {
+  const id = state.editingClassId, c = id ? classById(id) : null;
+  const name = $('cf-name').value.trim().replace(/\s+/g, ' ');
+  if (!name) { toast('Give the class a name', 'warn'); $('cf-name').focus(); return; }
+  if (state.classes.some(k => k.id !== id && k.name.trim().toLowerCase() === name.toLowerCase())) { toast(`There’s already a class called ${name}`, 'warn'); $('cf-name').focus(); return; }
+  const teachers = [...document.querySelectorAll('#cf-teachers input:checked')].map(i => i.value);
+  const chosen = [...document.querySelectorAll('#cf-subjects input:checked')].map(i => i.value), subjects = chosen.length ? chosen : null;
+  if (subjects && !state.subjectsOn) { toast(NEEDS_UPDATE, 'warn'); return; }
+  let classId = id;
+  if (!c) {
+    const row = { org_id: state.orgId, name }; if (state.subjectsOn) row.subjects = subjects;
+    const { data, error } = await db.from('classes').insert(row).select().single();
+    if (error) { toast(error.message, 'warn'); return; }
+    classId = data.id;
+  } else {
+    const change = {};
+    if (name !== c.name) change.name = name;
+    if (state.subjectsOn && JSON.stringify(classSubjects(c)) !== JSON.stringify(subjects)) change.subjects = subjects;
+    if (Object.keys(change).length) { const { error } = await db.from('classes').update(change).eq('id', id); if (error) { toast(error.message, 'warn'); return; } }
+  }
+  if (!await setClassTeachers(classId, teachers)) return;
+  closeModal('modal-class');
+  await loadAll(); renderAll();
+  toast(c ? `${name} saved` : `${name} added`);
+}
+// Says whether it worked
+async function setClassTeachers(classId, chosen) {
+  const now = state.classTeachers.filter(ct => ct.class_id === classId).map(ct => ct.user_id);
+  for (const u of chosen.filter(u => !now.includes(u))) { const r = await db.from('class_teachers').insert({ class_id: classId, user_id: u }); if (r.error) { toast(r.error.message, 'warn'); return false; } }
+  for (const u of now.filter(u => !chosen.includes(u))) { const r = await db.from('class_teachers').delete().eq('class_id', classId).eq('user_id', u); if (r.error) { toast(r.error.message, 'warn'); return false; } }
+  return true;
+}
+function openClassTeachers() {
+  const c = classById(state.classId); if (!c) return;
+  const now = state.classTeachers.filter(ct => ct.class_id === c.id).map(ct => ct.user_id);
+  openPicker(`Who teaches ${c.name}`, 'They’ll see this class and its students.', staffChoices(), now, async chosen => {
+    if (!await setClassTeachers(c.id, chosen)) return;
+    await loadAll(); renderAll();
+    toast('Teachers updated');
+  });
+}
+function addExistingToClass() {
+  const c = classById(state.classId); if (!c) return;
+  const inIt = studentsInClass(c.id).map(k => k.id), others = state.students.filter(s => !inIt.includes(s.id));
+  if (!others.length) { toast('Everyone is already in this class. Use Add a new student instead.', 'warn'); return; }
+  openPicker(`Add to ${c.name}`, 'Tick everyone joining this class. They stay in any other class they’re in.', others, [], async chosen => {
+    for (const s of chosen) { const r = await db.from('enrolments').insert({ student_id: s, class_id: c.id }); if (r.error) return toast(r.error.message, 'warn'); }
+    await loadAll(); renderAll();
+    if (chosen.length) toast(`${plural(chosen.length, 'student')} added to ${c.name}`);
+  });
+}
+function moveStudent(id) {
+  const c = classById(state.classId), st = getStudent(id); if (!c || !st) return;
+  const already = classIdsOf(id);
+  openPicker(`Move ${st.name}`, `Tick the class they’re moving to. They leave ${c.name}, and every lesson goes with them.`, state.classes.filter(k => k.id !== c.id && !already.includes(k.id)), [], async chosen => {
+    if (!chosen.length) { toast('Nothing changed'); return; }
+    for (const k of chosen) { const r = await db.from('enrolments').insert({ student_id: id, class_id: k }); if (r.error) return toast(r.error.message, 'warn'); }
+    const r = await db.from('enrolments').delete().eq('student_id', id).eq('class_id', c.id);
+    if (r.error) return toast(r.error.message, 'warn');
+    await loadAll(); renderAll();
+    toast(`${firstOf(st.name)} moved to ${chosen.map(k => (classById(k) || {}).name).join(' and ')}`);
+  });
+}
+
+// ── Adding a teacher directly ──
+function openTeacherForm() {
+  $('tf-name').value = ''; $('tf-email').value = '';
+  $('tf-classes').innerHTML = state.classes.length
+    ? state.classes.map(c => `<label class="pick"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('')
+    : '<p class="field-note">There are no classes yet. You can choose their classes once you’ve added some.</p>';
+  openModal('modal-teacher');
+  setTimeout(() => $('tf-name').focus(), 60);
+}
+function saveTeacherForm() { return once('teacher', $('tf-save'), saveTeacherFormNow); }
+async function saveTeacherFormNow() {
+  const name = $('tf-name').value.trim().replace(/\s+/g, ' '), email = $('tf-email').value.trim().toLowerCase();
+  if (!name) { toast('Add the teacher’s name', 'warn'); $('tf-name').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('That email doesn’t look right', 'warn'); $('tf-email').focus(); return; }
+  if (state.members.some(m => (m.email || '').toLowerCase() === email)) { toast(`${name} already has access`, 'warn'); return; }
+  if (state.invites.some(i => i.email.toLowerCase() === email)) { toast(`${name} has already been added. Use Resend email if they can’t find it.`, 'warn'); return; }
+  const classIds = [...document.querySelectorAll('#tf-classes input:checked')].map(i => i.value);
+  const rows = (classIds.length ? classIds : [null]).map(c => ({ org_id: state.orgId, email, role: 'teacher', display_name: name, class_id: c }));
+  const { error } = await db.from('invites').insert(rows);
+  if (error) { toast(error.message, 'warn'); return; }
+  const problem = await sendTeacherLink(email);
+  closeModal('modal-teacher');
+  await loadAll(); renderAll();
+  if (problem) toast(`${firstOf(name)} is added, but the email didn’t send (${problem}). Use Resend email under Your teachers.`, 'warn');
+  else toast(`${firstOf(name)} is added and has been emailed a link to set a password`);
+}
+
+// ── The family sign up link ──
+async function shareSignupLink() {
+  const url = appUrl() + '?join=family';
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { await navigator.share({ title: APP_TITLE, text: `Register your child with ${APP_TITLE} here:`, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Sign up link copied. Paste it into WhatsApp or a message to families.'); }
+  catch (e) { toast(`Send families this link: ${url}`); }
 }
 
 // ── Students ──
@@ -3718,7 +4145,7 @@ function safeguardingCard(st) {
 
 // ── Add or edit a student ──
 function openAddStudentModal() { openStudentForm(); }
-function openStudentForm(id) {
+function openStudentForm(id, classId) {
   const st = id ? getStudent(id) : null;
   state.editingStudentId = st ? st.id : null;
   const g = (st && st.sg) || {};
@@ -3727,6 +4154,8 @@ function openStudentForm(id) {
   $('sf-save').innerHTML = st ? `${ic('check')}Save changes` : `${ic('plus')}Add student`;
   $('sf-class-field').hidden = !!st;
   $('sf-class').innerHTML = state.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  if (!st && classId && classById(classId)) $('sf-class').value = classId;
+  $('sf-more').open = !!st;
   const set = (fid, v) => { $(fid).value = v ?? ''; };
   set('sf-name', st && st.name); set('sf-dob', st && st.dob); set('sf-start', st ? st.startDate : localISO());
   set('sf-level', st && st.level); set('sf-targets', st && st.targets); set('sf-notes', st && st.notes);
@@ -3760,7 +4189,7 @@ function studentFormValues() {
 function saveStudentForm(opts) { return once('student', $('sf-save'), () => saveStudentFormNow(opts || {})); }
 async function saveStudentFormNow(opts) {
   const f = studentFormValues();
-  const need = [['sf-name', f.name, 'the student’s name'], ['sf-contact-name', f.contact_name, 'a main contact'], ['sf-contact-phone', f.contact_phone, 'a phone number for the main contact']];
+  const need = [['sf-name', f.name, 'the student’s name'], ['sf-contact-name', f.contact_name, 'a parent or guardian'], ['sf-contact-phone', f.contact_phone || f.contact_email, 'a phone number or email for the parent']];
   const gap = need.find(([, value]) => !value);
   if (gap) { toast(`Add ${gap[2]} first`, 'warn'); $(gap[0]).focus(); return; }
   if (f.contact_email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.contact_email)) { toast('The main contact’s email doesn’t look right', 'warn'); $('sf-contact-email').focus(); return; }
@@ -3808,7 +4237,7 @@ function openPicker(title, sub, options, checked, onSave) {
   $('pick-sub').textContent = sub;
   $('pick-list').innerHTML = options.length
     ? options.map(o => `<label class="pick"><input type="checkbox" value="${o.id}" ${checked.includes(o.id) ? 'checked' : ''}>${esc(o.name)}</label>`).join('')
-    : '<p class="note-text empty" style="margin:0">There are no classes yet. Add one under Staff and classes.</p>';
+    : '<p class="note-text empty" style="margin:0">There are no classes yet. Add one on the Classes page.</p>';
   pickSave = onSave;
   openModal('modal-pick');
 }
@@ -3846,6 +4275,7 @@ function renderStaff() {
   if (state.role !== 'admin') return;
   const classOptions = id => state.classes.map(c => `<label class="pick"><input type="checkbox" value="${c.id}">${esc(c.name)}</label>`).join('');
   $('req-note').textContent = state.requests.length ? plural(state.requests.length, 'request') : '';
+  $('req-card').hidden = !state.requests.length;
   $('req-list').innerHTML = state.requests.length ? state.requests.map(r => `
     <div class="staff-row" data-req="${r.id}">
       ${avatar(r.first_name + ' ' + r.last_name)}
@@ -3894,23 +4324,6 @@ function renderStaff() {
     </div>`;
   }).join('');
 
-  $('class-list').innerHTML = state.classes.length ? state.classes.map(c => {
-    if (c.id === state.renamingClass) return `<div class="row row-edit">
-      <span class="row-art">${drawn('users')}</span>
-      <input type="text" id="rename-class-input" class="input" value="${esc(c.name)}" maxlength="80" aria-label="New name for ${esc(c.name)}"
-        onkeydown="if (event.key === 'Enter') saveClassName('${c.id}'); else if (event.key === 'Escape') cancelRenameClass()">
-      <button class="btn btn-primary btn-sm" onclick="saveClassName('${c.id}')">Save</button>
-      <button class="btn btn-quiet btn-sm" onclick="cancelRenameClass()">Cancel</button>
-    </div>`;
-    const t = teachersOfClass(c.id), n = studentsInClass(c.id).length;
-    return `<div class="row" role="button" tabindex="0" onclick="showStudentsInClass('${c.id}')">
-      <span class="row-art">${drawn('users')}</span>
-      <span class="row-main"><span class="row-title">${esc(c.name)}</span><span class="row-sub">${t.length ? `With ${esc(t.join(', '))}` : 'No teacher yet'}, ${plural(n, 'student')}</span></span>
-      <button class="btn btn-quiet btn-icon btn-sm" onclick="event.stopPropagation();startRenameClass('${c.id}')" aria-label="Rename ${esc(c.name)}" title="Rename class">${ic('pen')}</button>
-      <button class="btn btn-quiet btn-icon btn-sm" onclick="event.stopPropagation();removeClass('${c.id}')" aria-label="Remove ${esc(c.name)}" title="Remove class">${ic('trash')}</button>
-      ${ic('chev', 'chev')}
-    </div>`;
-  }).join('') : '<p class="note-text empty" style="margin:6px 0 10px">No classes yet. Add the first one below.</p>';
 }
 async function sendTeacherLink(email) {
   const { error } = await mailer.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: appUrl() } });
@@ -3985,40 +4398,8 @@ async function removeClass(id) {
     if (state.register.classId === id) state.register = { classId: '', date: '', marks: {}, saved: {} };
     await loadAll(); renderAll();
     toast(`${c.name} removed`);
+    if (state.currentPage === 'class') showPage('classes');
   });
-}
-function startRenameClass(id) {
-  state.renamingClass = id;
-  renderStaff();
-  const input = $('rename-class-input');
-  if (input) { input.focus(); input.select(); }
-}
-function cancelRenameClass() {
-  state.renamingClass = null;
-  renderStaff();
-}
-async function saveClassName(id) {
-  const c = classById(id); if (!c) return;
-  const input = $('rename-class-input'), name = input.value.trim().replace(/\s+/g, ' ');
-  if (!name) { toast('Give the class a name', 'warn'); input.focus(); return; }
-  if (name === c.name) { cancelRenameClass(); return; }
-  if (state.classes.some(k => k.id !== id && k.name.trim().toLowerCase() === name.toLowerCase())) {
-    toast(`There’s already a class called ${name}`, 'warn'); input.focus(); return;
-  }
-  const { error } = await db.from('classes').update({ name }).eq('id', id);
-  if (error) { toast(error.message, 'warn'); return; }
-  state.renamingClass = null;
-  await loadAll(); renderAll();
-  toast(`${c.name} is now called ${name}`);
-}
-async function createClass() {
-  const name = $('new-class-name').value.trim();
-  if (!name) { toast('Give the class a name', 'warn'); $('new-class-name').focus(); return; }
-  const { error } = await db.from('classes').insert({ org_id: state.orgId, name });
-  if (error) { toast(error.message, 'warn'); return; }
-  $('new-class-name').value = '';
-  await loadAll(); renderAll();
-  toast(`${name} added`);
 }
 
 // ── Fees (admins) ──
@@ -6042,7 +6423,7 @@ async function startNow() {
       $('w-alert-detail').textContent = LINK_ERROR.replace(/\+/g, ' ');
       history.replaceState(null, '', location.pathname);
     }
-    showWelcome(!LINK_ERROR && lastRole() || 'choose'); return;
+    showWelcome(JOIN_PANE || !LINK_ERROR && lastRole() || 'choose'); return;
   }
   hideWelcome();
 
@@ -6095,7 +6476,7 @@ db.auth.onAuthStateChange((event, session) => {
 // ── Loading ──
 async function loadAll() {
   const [cls, studs, enr, sess, mem, ct] = await Promise.all([
-    db.from('classes').select('id, name').eq('org_id', state.orgId).eq('archived', false).order('name'),
+    loadClasses(),
     db.from('students').select('*').eq('org_id', state.orgId).order('name'),
     db.from('enrolments').select('student_id, class_id').eq('org_id', state.orgId),
     db.from('sessions').select('*').eq('org_id', state.orgId).order('session_date', { ascending: false }),
@@ -6112,7 +6493,7 @@ async function loadAll() {
   state.students = studs.data.map(studentFromRow);
   state.sessions = sess.data.map(fromRow);
 
-  const att = await db.from('attendance').select('register_date, mark').eq('org_id', state.orgId).gte('register_date', isoDaysAgo(55));
+  const att = await db.from('attendance').select('register_date, mark, class_id').eq('org_id', state.orgId).gte('register_date', isoDaysAgo(55));
   state.recentAttendance = att.error ? [] : att.data;
   const tm = await db.from('attendance').select('class_id, student_id, mark').eq('org_id', state.orgId).eq('register_date', localISO());
   state.todayMarks = tm.error ? [] : tm.data;
@@ -6232,9 +6613,13 @@ function hwStudentNote() {
   if (!FEATURES.homework) return;
   const st = getStudent($('session-student').value);
   // Qa'idah homework for Qa'idah children, the Qur'an for everyone else
-  const qdChild = onQaidah(st);
-  $('hw-qd-wrap').hidden = !qdChild; $('hw-qd-place-wrap').hidden = !qdChild;
-  $('hw-body').classList.toggle('qd-child', qdChild);
+  const qdChild = onQaidah(st), open = openSubjects(st);
+  const showQd = open ? open.includes('qaidah') : qdChild;
+  $('hw-qd-wrap').hidden = !showQd; $('hw-qd-place-wrap').hidden = !showQd;
+  $('hw-body').classList.toggle('qd-child', !open && qdChild);
+  // A class that doesn't cover memorisation or revision doesn't ask for them in homework
+  $('hw-mem-wrap').hidden = !!open && !open.includes('mem');
+  $('hw-rev-wrap').hidden = !!open && !open.includes('rev');
   const last = st && (state.homework || []).find(h => h.studentId === st.id);
   $('hw-last').innerHTML = last ? `Last set ${relDate(last.setOn, true)}: ${esc(hwSummary(last))}.` : '';
   $('hw-last').hidden = !last;
@@ -6250,7 +6635,7 @@ function homeworkRow(studentId) {
   const row = { student_id: studentId, notes: $('hw-notes').value.trim(), due_on: $('hw-due').value || null, qaidah_pages: null, qaidah_place: '' };
   if (FEATURES.hifz) {
     // A portion filled in for her that she never finished is left out, rather than stopping her
-    let m = readRange('hwm'); const r = readRange('hwr');
+    let m = $('hw-mem-wrap').hidden ? { state: 'empty' } : readRange('hwm'); const r = $('hw-rev-wrap').hidden ? { state: 'empty' } : readRange('hwr');
     if (m.state === 'partial' && !state.hwTouched) m = { state: 'empty' };
     if (m.state === 'invalid') return fail('Homework memorisation: ' + m.msg, 'hwm-to-a');
     if (m.state === 'partial') return fail('Homework memorisation: choose where it ends, or clear the surah', 'hwm-to-a');
