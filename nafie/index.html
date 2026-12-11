@@ -1834,6 +1834,14 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
 :root:not([data-theme="dark"]) .save-bar :is(.btn-ghost,.btn-quiet,.btn-dark){background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 :root:not([data-theme="dark"]) .report-bar :is(.btn-ghost,.btn-quiet,.btn-dark){background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 :root:not([data-theme="dark"]) .save-bar strong{color:#fff}
+/* Getting parents in */
+.rg-more summary,.fam-more summary{cursor:pointer;font-weight:600;color:var(--primary);width:max-content}
+.rg-more > .form-grid{margin-top:12px}
+.rg-consent{font-size:14px;color:var(--text-3)}
+.fam-more{margin:0 26px 18px}
+.fam-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.fam-row + .fam-row{border-top:1px solid var(--line)}
+@media (max-width:700px){.fam-more{margin:0 18px 16px}}
 </style>
 </head>
 <body>
@@ -2001,6 +2009,11 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
         <section class="card admin-only regs-card" id="registrations" hidden>
           <div class="card-head"><h2 class="card-title">New registrations</h2><span class="card-note" id="regs-note"></span></div>
           <div class="list" id="regs-list"></div>
+        </section>
+        <section class="card admin-only regs-card" id="families" hidden>
+          <div class="card-head"><h2 class="card-title">Get parents in</h2><span class="card-note" id="fam-note"></span></div>
+          <p class="parents-lead">Send each family their own link on WhatsApp. They confirm their phone number, choose an email and password, and they're in.</p>
+          <details class="regi-more fam-more"><summary id="fam-summary">Show families</summary><div class="list" id="fam-list"></div></details>
         </section>
         <div class="student-grid" id="student-list"></div>
       </section>
@@ -2774,28 +2787,23 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
 
     <div class="w-pane w-card w-wide" data-pane="register" hidden>
       <h2>Register your child</h2>
-      <p class="w-help">Fill this in once. The centre will check it and place your child in a class, and you'll then sign in with your email and the password you choose here.</p>
+      <p class="w-help">It takes a minute. The centre will place your child in a class, then send you a WhatsApp link to follow their progress.</p>
       <div class="form-grid rg-grid">
-        <div class="form-section">About you</div>
-        <div class="field full"><label for="rg-name">Your full name <span class="req">*</span></label><input type="text" id="rg-name" class="input" autocomplete="name"></div>
-        <div class="field"><label for="rg-rel">Relationship to the child</label><input type="text" id="rg-rel" class="input" list="relationships" placeholder="e.g. Mother"></div>
-        <div class="field"><label for="rg-phone">Phone <span class="req">*</span></label><input type="tel" id="rg-phone" class="input" autocomplete="tel"></div>
-        <div class="field full"><label for="rg-email">Email address <span class="req">*</span></label><input type="email" id="rg-email" class="input" autocomplete="email"></div>
-        <div class="field"><label for="rg-pass">Choose a password <span class="req">*</span></label><input type="password" id="rg-pass" class="input" autocomplete="new-password" placeholder="At least 8 characters"></div>
-        <div class="field"><label for="rg-pass2">Type it again <span class="req">*</span></label><input type="password" id="rg-pass2" class="input" autocomplete="new-password"></div>
-
-        <div class="form-section">Home address</div>
-        <div class="field full"><label for="rg-address">Address</label><textarea id="rg-address" class="input short" autocomplete="street-address"></textarea></div>
-        <div class="field"><label for="rg-postcode">Postcode</label><input type="text" id="rg-postcode" class="input" autocomplete="postal-code"></div>
-
-        <div class="form-section">Emergency contact<span>Someone else we can call if we can't reach you.</span></div>
-        <div class="field"><label for="rg-em-name">Name</label><input type="text" id="rg-em-name" class="input"></div>
-        <div class="field"><label for="rg-em-rel">Relationship to the child</label><input type="text" id="rg-em-rel" class="input" list="relationships"></div>
-        <div class="field"><label for="rg-em-phone">Phone</label><input type="tel" id="rg-em-phone" class="input"></div>
+        <div class="field full"><label for="rg-name">Your full name</label><input type="text" id="rg-name" class="input" autocomplete="name"></div>
+        <div class="field"><label for="rg-phone">Phone</label><input type="tel" id="rg-phone" class="input" autocomplete="tel"></div>
+        <div class="field"><label for="rg-email">Email address</label><input type="email" id="rg-email" class="input" autocomplete="email"></div>
+        <details class="rg-more field full"><summary>More about you (optional)</summary><div class="form-grid">
+          <div class="field"><label for="rg-rel">Relationship to the child</label><input type="text" id="rg-rel" class="input" list="relationships" placeholder="e.g. Mother"></div>
+          <div class="field"><label for="rg-postcode">Postcode</label><input type="text" id="rg-postcode" class="input" autocomplete="postal-code"></div>
+          <div class="field full"><label for="rg-address">Address</label><textarea id="rg-address" class="input short" autocomplete="street-address"></textarea></div>
+          <div class="field"><label for="rg-em-name">Emergency contact</label><input type="text" id="rg-em-name" class="input" placeholder="Someone else we can call"></div>
+          <div class="field"><label for="rg-em-phone">Their phone</label><input type="tel" id="rg-em-phone" class="input"></div>
+          <div class="field"><label for="rg-em-rel">Their relationship to the child</label><input type="text" id="rg-em-rel" class="input" list="relationships"></div>
+        </div></details>
       </div>
       <div id="rg-children"></div>
       <button class="btn btn-ghost btn-sm rg-add" onclick="addRegChild()"><svg class="ic"><use href="#i-plus"/></svg>Add another child</button>
-      <label class="check rg-consent"><input type="checkbox" id="rg-consent"><span>I confirm these details are correct, and I'm happy for the centre to keep them to look after my child.</span></label>
+      <p class="rg-consent">By sending this you agree the centre can keep these details to look after your child.</p>
       <div class="w-form"><button class="btn btn-primary" id="rg-send" onclick="submitRegistration()">Send registration</button></div>
       <div class="w-links"><button class="link-btn" onclick="showWelcome('parent')"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-chev"/></svg>I already have an account</button></div>
     </div>
@@ -2804,11 +2812,29 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
       <h2 id="registered-title">Thank you</h2>
       <p class="w-help">Your registration has gone to the centre. Here's what happens next:</p>
       <ol class="w-steps">
-        <li id="registered-step1"></li>
         <li id="registered-step2"></li>
-        <li>Sign in with your email and password to follow their progress.</li>
+        <li>They send you a WhatsApp link. Tap it, confirm your phone number and choose a password.</li>
       </ol>
       <div class="w-links"><button class="link-btn" onclick="showWelcome('choose')"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-chev"/></svg>Back to the start</button></div>
+    </div>
+
+    <div class="w-pane w-card" data-pane="family" hidden>
+      <h2>Welcome</h2>
+      <p class="w-help">To keep your child's details safe, type the phone number the centre has for you.</p>
+      <div class="w-form">
+        <div class="field"><label for="fam-phone">Your phone number</label><input type="tel" id="fam-phone" class="input" autocomplete="tel" onkeydown="if (event.key === 'Enter') familyCheck()"></div>
+        <button class="btn btn-primary" onclick="familyCheck()">Continue</button>
+      </div>
+    </div>
+
+    <div class="w-pane w-card" data-pane="family2" hidden>
+      <h2 id="fam-title">Assalamu alaykum</h2>
+      <p class="w-help">Choose the email and password you'll sign in with from now on.</p>
+      <div class="w-form">
+        <div class="field"><label for="fam-email">Email address</label><input type="email" id="fam-email" class="input" autocomplete="email"></div>
+        <div class="field"><label for="fam-pass">Choose a password</label><input type="password" id="fam-pass" class="input" autocomplete="new-password" placeholder="At least 8 characters" onkeydown="if (event.key === 'Enter') familyJoin()"></div>
+        <button class="btn btn-primary" id="fam-join" onclick="familyJoin()">Get started</button>
+      </div>
     </div>
 
     <div class="w-pane w-card" data-pane="waiting" hidden>
@@ -2865,6 +2891,7 @@ const GOOGLE_CLIENT_ID = '';
 // Qa'idah in lessons, and fee reminders by email and WhatsApp
 const FEATURES = { subjects: true, fees: true, hifz: true, qaidah: true, reminders: false, homework: false };
 const JOIN_PANE = ({ family: 'register', teacher: 'request' })[new URLSearchParams(location.search).get('join')] || '';   // arrived from a sign up link
+const FAMILY_CODE = new URLSearchParams(location.search).get('family') || '';   // arrived from a family link on WhatsApp
 const RECOVERY_LINK = location.hash.includes('type=recovery');   // arrived from a password reset email
 // When an emailed link has expired or was already used, Supabase sends people
 // back with the reason in the address. Keep it so the welcome page can say so.
@@ -3501,7 +3528,7 @@ function renderMe() {
 }
 function renderAll() {
   renderMe();
-  renderRegistrations();
+  renderRegistrations(); renderFamilies();
   renderDashboard(); renderStudentSelects(); renderStudentList(); renderHistory();
   if (state.role === 'admin') renderStaff();
   if (state.currentPage === 'classes') renderClasses();
@@ -3701,6 +3728,8 @@ function renderNeeds() {
   if (asks) add('badge', asks === 1 ? '1 teacher is asking for access' : `${asks} teachers are asking for access`, 'Review', "showPage('staff')");
   const regs = state.registrations.length;
   if (regs) add('home', regs === 1 ? '1 new family has registered' : `${regs} new families have registered`, 'Review', 'showRegistrations()');
+  const outFams = state.familyLinks ? familiesOut().out.filter(f => !openLink(f.key)).length : 0;
+  if (outFams) add('chat', outFams === 1 ? '1 family hasn’t been sent their portal link' : `${outFams} families haven’t been sent their portal link`, 'Send', "showPage('students'); $('families').scrollIntoView({ block: 'start' })");
   const loose = state.students.filter(st => !classIdsOf(st.id).length).length;
   if (loose) add('users', loose === 1 ? '1 student isn’t in a class yet' : `${loose} students aren’t in a class yet`, 'See who', "showStudentsInClass('__none')");
   const bare = state.classes.filter(c => !state.classTeachers.some(ct => ct.class_id === c.id));
@@ -4032,6 +4061,53 @@ function renderRegistrations() {
     </article>`;
   }).join('');
 }
+// ── Getting parents in (admin): one WhatsApp link per family, families grouped by phone number ──
+const phoneKey = p => String(p || '').replace(/\D/g, '').slice(-10);
+function familiesOut() {
+  const fams = new Map();
+  state.students.forEach(st => {
+    const k = st.sg && phoneKey(st.sg.contact_phone);
+    if (!k || k.length < 10) return;
+    if (!fams.has(k)) fams.set(k, { key: k, phone: st.sg.contact_phone, name: st.sg.contact_name, kids: [] });
+    fams.get(k).kids.push(st);
+  });
+  const all = [...fams.values()];
+  const out = all.filter(f => !f.kids.some(st => state.guardians.some(g => g.student_id === st.id && g.user_id)));
+  return { all: all.length, out };
+}
+const openLink = key => state.familyLinks.find(l => l.phone === key && !l.used_at && l.tries < 5);
+function renderFamilies() {
+  const card = $('families');
+  const { all, out } = state.role === 'admin' && state.familyLinks ? familiesOut() : { all: 0, out: [] };
+  card.hidden = !out.length;
+  if (!out.length) return;
+  $('fam-note').textContent = `${all - out.length} of ${plural(all, 'family', 'families')} in the portal`;
+  $('fam-summary').textContent = `Show the ${plural(out.length, 'family', 'families')} still to join`;
+  $('fam-list').innerHTML = out.sort((a, b) => (a.name || '').localeCompare(b.name || '')).map(f => {
+    const sent = openLink(f.key);
+    return `<div class="fam-row">${avatar(f.name)}
+      <div class="staff-main"><span class="row-title">${esc(f.name || 'No name given')}</span>
+        <span class="row-sub">${esc(andList(f.kids.map(s => s.name)))}, ${esc(f.phone)}${sent ? `, link sent ${relDate(String(sent.created_at).slice(0, 10), true)}` : ''}</span></div>
+      <button class="btn ${sent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="sendFamilyLink('${f.key}')">${ic('chat')}${sent ? 'Send again' : 'WhatsApp'}</button>
+    </div>`;
+  }).join('');
+}
+async function sendFamilyLink(key) {
+  const f = familiesOut().out.find(x => x.key === key), num = f && waNumber(f.phone);
+  if (!num) { toast('That phone number doesn’t look right. Check it on the student’s details', 'warn'); return; }
+  const win = window.open('', '_blank');   // opened now, while the tap still counts, so phones don't block it
+  let link = openLink(key);
+  if (!link) {
+    const { data, error } = await db.from('family_links').insert({ org_id: state.orgId, phone: key }).select().single();
+    if (error) { if (win) win.close(); toast(error.message, 'warn'); return; }
+    state.familyLinks.push(link = data);
+  }
+  const hi = f.name ? ' ' + f.name.trim().split(/\s+/)[0] : '';
+  const text = `Assalamu alaykum${hi}. You can now follow ${andList(f.kids.map(s => s.name.split(/\s+/)[0]))}’s Qur’an progress online. Tap this link, confirm your phone number and choose a password: ${appUrl()}?family=${link.code}`;
+  const url = `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+  if (win) { win.opener = null; win.location = url; } else location.href = url;
+  renderFamilies();
+}
 async function approveRegistration(id) {
   const r = state.registrations.find(x => x.id === id); if (!r) return;
   const picks = [...document.querySelectorAll(`[data-reg="${id}"] select[data-kid]`)];
@@ -4040,7 +4116,7 @@ async function approveRegistration(id) {
   const { data, error } = await db.rpc('approve_registration', { p_id: id, p_class_ids: picks.map(s => s.value) });
   if (error) { toast(error.message, 'warn'); return; }
   await loadAll(); renderAll();
-  toast(`${plural(data || picks.length, 'child', 'children')} added. ${r.parent_name.split(/\s+/)[0]} can now sign in`);
+  toast(`${plural(data || picks.length, 'child', 'children')} added. Send ${r.parent_name.split(/\s+/)[0]} their link from Get parents in`);
 }
 function declineRegistration(id) {
   const r = state.registrations.find(x => x.id === id); if (!r) return;
@@ -6315,14 +6391,16 @@ function addRegChild() {
     <div class="rg-child-head"><h3 class="rg-child-title">${document.querySelectorAll('.rg-child').length ? 'Another child' : 'Your child'}</h3>
       ${document.querySelectorAll('.rg-child').length ? `<button type="button" class="btn btn-quiet btn-sm" onclick="this.closest('.rg-child').remove()">${ic('trash')}Remove</button>` : ''}</div>
     <div class="form-grid">
-      <div class="field"><label for="${id('name')}">Child's full name <span class="req">*</span></label><input type="text" id="${id('name')}" data-f="name" class="input" autocomplete="off"></div>
-      <div class="field"><label for="${id('dob')}">Date of birth <span class="req">*</span></label><input type="date" id="${id('dob')}" data-f="dob" class="input" max="${localISO()}"></div>
+      <div class="field"><label for="${id('name')}">Child's full name</label><input type="text" id="${id('name')}" data-f="name" class="input" autocomplete="off"></div>
+      <div class="field"><label for="${id('dob')}">Date of birth</label><input type="date" id="${id('dob')}" data-f="dob" class="input" max="${localISO()}"></div>
+      <details class="rg-more field full"><summary>Health, needs and consent (optional)</summary><div class="form-grid">
       <div class="field full"><label for="${id('medical')}">Medical conditions</label><textarea id="${id('medical')}" data-f="medical" class="input short" placeholder="e.g. Asthma, uses an inhaler. Leave blank if none."></textarea></div>
       <div class="field"><label for="${id('allergies')}">Allergies</label><input type="text" id="${id('allergies')}" data-f="allergies" class="input"></div>
       <div class="field"><label for="${id('medication')}">Medication</label><input type="text" id="${id('medication')}" data-f="medication" class="input"></div>
       <div class="field full"><label for="${id('needs')}">Additional or learning needs</label><textarea id="${id('needs')}" data-f="needs" class="input short"></textarea></div>
       <div class="field full"><label for="${id('collect')}">Who may collect them</label><input type="text" id="${id('collect')}" data-f="collect" class="input" placeholder="e.g. Mother or uncle Yusuf only"></div>
       <div class="field"><label for="${id('photo')}">Photos and video</label><select id="${id('photo')}" data-f="photo" class="input"><option value="">Choose an answer</option><option value="yes">Yes, I consent</option><option value="no">No, I don't consent</option></select></div>
+      </div></details>
     </div>`;
   const nameInput = box.querySelector('[data-f="name"]');
   nameInput.addEventListener('input', () => {
@@ -6334,7 +6412,6 @@ function addRegChild() {
 }
 function resetRegistration() {
   document.querySelectorAll('#welcome [data-pane="register"] .rg-grid .input').forEach(i => { i.value = ''; });
-  $('rg-consent').checked = false;
   $('rg-children').innerHTML = '';
   regCount = 0;
   addRegChild();
@@ -6356,36 +6433,63 @@ async function submitRegistration() {
   if (!parent.name) return stop('Add your full name', $('rg-name'));
   if (!parent.phone) return stop('Add a phone number', $('rg-phone'));
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(parent.email)) return stop('Check your email address', $('rg-email'));
-  if ($('rg-pass').value.length < 8) return stop('Choose a password of at least 8 characters', $('rg-pass'));
-  if ($('rg-pass').value !== $('rg-pass2').value) return stop('The two passwords don’t match', $('rg-pass2'));
   for (const [i, c] of children.entries()) {
     if (!c.name) return stop('Add your child’s full name', boxes[i].querySelector('[data-f="name"]'));
     if (!c.date_of_birth) return stop(`Add ${c.name.split(/\s+/)[0]}’s date of birth`, boxes[i].querySelector('[data-f="dob"]'));
   }
-  if (!$('rg-consent').checked) return stop('Tick the box to confirm the details', $('rg-consent'));
 
   $('rg-send').disabled = true;
-  state.registering = true;
-  const done = () => { $('rg-send').disabled = false; state.registering = false; };
-  const su = await db.auth.signUp({ email: parent.email, password: $('rg-pass').value, options: { emailRedirectTo: appUrl(), data: { full_name: parent.name } } });
-  if (su.error) { done(); return stop(su.error.message); }
   const { error } = await db.rpc('submit_registration', { p_institute: INSTITUTE, p_parent: parent, p_children: children });
-  done();
+  $('rg-send').disabled = false;
   if (error) return stop(error.message);
-  // Only happens if Confirm email is switched off: they're already signed in
-  if (su.data && su.data.session) { resetRegistration(); return start(); }
-
-  // Supabase sends no confirmation to an email that already has an account here
-  const existing = su.data && su.data.user && Array.isArray(su.data.user.identities) && su.data.user.identities.length === 0;
-  const names = children.map(c => c.name.split(/\s+/)[0]);
-  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
   $('registered-title').textContent = `Thank you, ${parent.name.split(/\s+/)[0]}`;
-  $('registered-step1').innerHTML = existing
-    ? `You already have an account with <strong>${esc(parent.email)}</strong>, so use your existing password, or choose Forgot your password to set a new one.`
-    : `Confirm your email by tapping the link we've sent to <strong>${esc(parent.email)}</strong>.`;
-  $('registered-step2').textContent = `The centre checks your details and places ${list} in a class.`;
+  $('registered-step2').textContent = `The centre checks your details and places ${andList(children.map(c => c.name.split(/\s+/)[0]))} in a class.`;
   resetRegistration();
   showWelcome('registered');
+}
+
+// ── Family links: confirm the phone number on file, then choose an email and password ──
+const andList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '';
+const FAMILY_SAYS = {
+  wrong: 'That number doesn’t match the one we have. Check it and try again.',
+  locked: 'Too many wrong numbers. Ask the centre to send you a new link.',
+  missing: 'This link doesn’t work any more. Ask the centre to send you a new one.',
+  used: 'This link has already been used. Sign in with your email and password.',
+  email: 'Check your email address'
+};
+function familyStop(status) {
+  toast(FAMILY_SAYS[status] || status, 'warn');
+  if (status === 'used') { history.replaceState(null, '', appUrl()); showWelcome('parent'); }
+}
+async function familyCheck() {
+  const phone = $('fam-phone').value.trim();
+  if (!phone) { toast('Type your phone number', 'warn'); return; }
+  const { data, error } = await db.rpc('family_check', { p_code: FAMILY_CODE, p_phone: phone });
+  if (error || data.status !== 'ok') return familyStop(error ? error.message : data.status);
+  $('fam-title').textContent = 'Assalamu alaykum. This is for ' + andList(data.children);
+  $('fam-email').value = data.email || '';
+  showWelcome('family2');
+}
+async function familyJoin() {
+  const email = $('fam-email').value.trim().toLowerCase(), password = $('fam-pass').value;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Check your email address', 'warn'); return; }
+  if (password.length < 8) { toast('Choose a password of at least 8 characters', 'warn'); return; }
+  $('fam-join').disabled = true; state.registering = true;
+  const su = await db.auth.signUp({ email, password, options: { emailRedirectTo: appUrl() } });
+  const user = su.data && su.data.user;
+  const r = su.error ? { error: su.error } : await db.rpc('family_claim', { p_code: FAMILY_CODE, p_phone: $('fam-phone').value, p_email: email, p_user_id: user.id });
+  $('fam-join').disabled = false; state.registering = false;
+  if (r.error || r.data !== 'ok') return familyStop(r.error ? r.error.message : r.data);
+  history.replaceState(null, '', appUrl());
+  $('parent-email').value = email;
+  // An email that already has an account here keeps its own password
+  if (!user.identities || !user.identities.length) {
+    showWelcome('parent');
+    $('parent-status').textContent = 'You already have an account with this email. Sign in with your password, or reset it.';
+    return;
+  }
+  $('parent-password').value = password;
+  parentSignIn();
 }
 
 async function teacherSignIn() {
@@ -6500,7 +6604,7 @@ async function startNow() {
       $('w-alert-detail').textContent = LINK_ERROR.replace(/\+/g, ' ');
       history.replaceState(null, '', location.pathname);
     }
-    showWelcome(JOIN_PANE || !LINK_ERROR && lastRole() || 'choose'); return;
+    showWelcome(FAMILY_CODE ? 'family' : JOIN_PANE || !LINK_ERROR && lastRole() || 'choose'); return;
   }
   hideWelcome();
 
@@ -6588,6 +6692,8 @@ async function loadAll() {
     state.requests = req.error ? [] : req.data;
     const regs = await db.from('registrations').select('*').eq('org_id', state.orgId).eq('status', 'pending').order('created_at');
     state.registrations = regs.error ? [] : regs.data;
+    const fl = await db.from('family_links').select('code, phone, tries, used_at, created_at').eq('org_id', state.orgId);
+    state.familyLinks = fl.error ? null : fl.data;   // null until update 14 is in, which hides the card
     if (FEATURES.fees) {
       const fees = await db.from('fee_payments').select('id, student_id, period, amount, paid_on').eq('org_id', state.orgId);
       state.fees = fees.error ? [] : fees.data;
