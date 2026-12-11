@@ -1636,6 +1636,19 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
 .sf-more > .form-grid{padding:6px 18px 20px}
 #page-log-session .class-off{display:none !important}
 .hw-body[hidden]{display:none}
+.rp-tabs{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:0 0 16px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.container > .rp-tabs{display:none}
+/* The menu scrolls on short screens so the theme switch and your name always stay in view */
+.lockup,.side-foot{flex-shrink:0}
+.sidebar .nav{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;margin-inline:-20px;padding-inline:20px}
+.rp-tabs button{padding:8px 16px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--text-2)}
+.rp-tabs button.active{background:var(--icon-wash);color:var(--primary)}
+.at-sum{margin:0 0 14px 4px;font-size:15px;color:var(--text-2)}
+.at-sum:empty{display:none}
+.at-rate{min-width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--heading)}
+.at-rate.low{color:#b3362a}
+:root[data-theme="dark"] .at-rate.low{color:#f2a194}
+.need-text .row-sub{font-weight:400;white-space:normal}
 @media (max-width:1180px){ .admin-home .needs{order:-1} .cp-grid{grid-template-columns:1fr} }
 @media (max-width:640px){
   .setup-list{padding:2px 22px 12px}
@@ -1715,7 +1728,7 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
   <symbol id="i-rub" viewBox="0 0 24 24"><path d="M21.9 12 19 14.9V19h-4.1L12 21.9 9.1 19H5v-4.1L2.1 12 5 9.1V5h4.1L12 2.1 14.9 5H19v4.1z"/><circle cx="12" cy="12" r="2.4" style="fill:var(--rub-dot,transparent);stroke:none"/></symbol>
   <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(0 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(90 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(180 12 12)"/><path d="M12 12A5.6 5.6 0 0 1 12 2.5A5.6 5.6 0 0 1 12 12Z" transform="rotate(270 12 12)"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 8.8V19a1.5 1.5 0 0 0 1.5 1.5h3.5v-6h3v6H17a1.5 1.5 0 0 0 1.5-1.5V8.8"/></symbol>
-  <symbol id="i-classes" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 14.4c2.2.7 3.6 2.8 4 5.6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-classes" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-6 6.5-6s6.1 2.4 6.5 6"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 14.4c2.2.7 3.6 2.8 4 5.6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6.5 7.5-6.5s6.9 2.5 7.5 6.5"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20.5h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z"/></symbol>
   <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2.5H20v19H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M9 7.5h7"/></symbol>
@@ -1775,10 +1788,11 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
       <button class="nav-item staff-only admin-only fees-only" data-nav="fees" onclick="showPage('fees')"><svg class="ic"><use href="#i-fees"/></svg><span>Fees</span></button>
       <button class="nav-item staff-only teach-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg><span>Take the register</span></button>
       <button class="nav-item staff-only teach-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg><span>Record a lesson</span></button>
-      <span class="nav-item nav-label admin-only" aria-hidden="true">Reports</span>
-      <button class="nav-item" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg><span>Lesson history</span></button>
-      <button class="nav-item homework-only" data-nav="homework" onclick="showPage('homework')"><svg class="ic"><use href="#i-homework"/></svg><span>Homework</span></button>
-      <button class="nav-item staff-only hifz-only" data-nav="targets" onclick="showPage('targets')"><svg class="ic"><use href="#i-target"/></svg><span>Targets</span></button>
+      <button class="nav-item staff-only admin-only" data-nav="reports" onclick="showPage('history')"><svg class="ic"><use href="#i-chart"/></svg><span>Reports</span></button>
+      <button class="nav-item staff-only admin-only" data-nav="settings" onclick="showPage('settings')"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></button>
+      <button class="nav-item teacher-only" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg><span>Lesson history</span></button>
+      <button class="nav-item homework-only teacher-only" data-nav="homework" onclick="showPage('homework')"><svg class="ic"><use href="#i-homework"/></svg><span>Homework</span></button>
+      <button class="nav-item staff-only hifz-only teacher-only" data-nav="targets" onclick="showPage('targets')"><svg class="ic"><use href="#i-target"/></svg><span>Targets</span></button>
     </nav>
     <div class="side-foot">
       <div class="theme-switch" role="group" aria-label="Appearance">
@@ -2114,7 +2128,6 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
             <label class="filter" id="tg-term-wrap"><span>Half term</span><select id="tg-term" class="input" onchange="state.tgTerm = this.value; renderTargets()"></select></label>
             <label class="filter" id="tg-class-wrap"><span>Class</span><select id="tg-class" class="input" onchange="renderTargets()"></select></label>
             <label class="filter" id="tg-order-wrap"><span>Order</span><select id="tg-order" class="input" onchange="renderTargets()"><option value="name">By name</option><option value="behind">Furthest behind first</option></select></label>
-            <button class="btn btn-ghost admin-only" onclick="openHalfTerms()"><svg class="ic"><use href="#i-calendar"/></svg>Half terms</button>
           </div>
         </header>
         <div class="tg-note" id="tg-note"></div>
@@ -2200,6 +2213,48 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
         <div class="hw-list" id="hw-list"></div>
       </section>
 
+      <nav class="rp-tabs admin-only" id="rp-tabs" aria-label="Reports">
+        <button type="button" data-rtab="history" onclick="showPage('history')">Lessons</button>
+        <button type="button" class="homework-only" data-rtab="homework" onclick="showPage('homework')">Homework</button>
+        <button type="button" class="hifz-only" data-rtab="targets" onclick="showPage('targets')">Targets</button>
+        <button type="button" data-rtab="attendance" onclick="showPage('attendance')">Attendance</button>
+      </nav>
+
+      <section class="page" id="page-attendance">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">Attendance</h1>
+            <p class="page-sub">Who’s coming, and who’s missing lessons, lowest first. Late counts as attended.</p>
+          </div>
+          <div class="head-actions">
+            <label class="filter"><span>Class</span><select id="at-class" class="input" onchange="renderAttendance()"></select></label>
+            <label class="filter"><span>Over</span><select id="at-period" class="input" onchange="loadAttendance()"><option value="27">The last 4 weeks</option><option value="55">The last 8 weeks</option><option value="term">This half term</option></select></label>
+          </div>
+        </header>
+        <p class="at-sum" id="at-sum"></p>
+        <section class="card"><div class="list" id="at-list"></div></section>
+      </section>
+
+      <section class="page" id="page-settings">
+        <header class="page-head">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-sub">Your term dates, and the links you send to families and teachers.</p>
+          </div>
+        </header>
+        <section class="card hifz-only" style="margin-bottom:20px">
+          <div class="card-head"><h2 class="card-title">Term dates</h2><button class="btn btn-ghost btn-sm" onclick="openHalfTerms()"><svg class="ic"><use href="#i-calendar"/></svg>Change term dates</button></div>
+          <div class="list" id="set-terms"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">Sign up links</h2></div>
+          <div class="list">
+            <div class="need"><svg class="ic"><use href="#i-home"/></svg><span class="need-text">Families<span class="row-sub">Parents register their children, then you approve them on Students.</span></span><button class="btn btn-ghost btn-sm" onclick="shareSignupLink('family')">Copy link</button></div>
+            <div class="need"><svg class="ic"><use href="#i-badge"/></svg><span class="need-text">Teachers<span class="row-sub">Teachers ask for access, then you approve them on Teachers.</span></span><button class="btn btn-ghost btn-sm" onclick="shareSignupLink('teacher')">Copy link</button></div>
+          </div>
+        </section>
+      </section>
+
       <!-- HISTORY -->
       <section class="page" id="page-history">
         <header class="page-head">
@@ -2225,7 +2280,8 @@ body.is-admin .dash-grid:not(.admin-home){grid-template-columns:1fr}
     <button class="tab staff-only teacher-only" data-nav="register" onclick="showPage('register')"><svg class="ic"><use href="#i-register"/></svg>Register</button>
     <button class="tab staff-only teacher-only" data-nav="log-session" onclick="showPage('log-session')"><svg class="ic"><use href="#i-pen"/></svg>Record</button>
     <button class="tab staff-only admin-only" data-nav="staff" onclick="showPage('staff')"><svg class="ic"><use href="#i-badge"/></svg>Teachers</button>
-    <button class="tab" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg>History</button>
+    <button class="tab teacher-only" data-nav="history" onclick="showPage('history')"><svg class="ic"><use href="#i-library"/></svg>History</button>
+    <button class="tab staff-only admin-only" data-nav="reports" onclick="showPage('history')"><svg class="ic"><use href="#i-chart"/></svg>Reports</button>
   </nav>
 </div>
 
@@ -3228,12 +3284,19 @@ function showPage(id) {
   closeMenu();
   state.currentPage = id;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
-  const navKey = id === 'student-profile' ? 'students' : id === 'class' ? 'classes' : id;
+  const navKey = id === 'student-profile' ? 'students' : id === 'class' ? 'classes' : state.role === 'admin' && REPORT_PAGES.includes(id) ? 'reports' : id;
+  if (REPORT_PAGES.includes(id)) {
+    const tabs = $('rp-tabs'); $('page-' + id).prepend(tabs);
+    tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.rtab === id; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
+  if (id === 'attendance') loadAttendance();
+  if (id === 'settings') renderSettings();
   document.querySelectorAll('[data-nav]').forEach(b => {
     const on = b.dataset.nav === navKey;
     b.classList.toggle('active', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
+  const navOn = document.querySelector('.nav .nav-item.active'); if (navOn) navOn.scrollIntoView({ block: 'nearest' });
   if (id === 'dashboard') { renderDashboard(); drawHeroOnce(); }
   if (id === 'students') { renderStudentSelects(); renderStudentList(); }
   if (id === 'log-session') renderStudentSelects();
@@ -3490,7 +3553,7 @@ function setupSteps() {
     { done: others > 0, title: 'Add your teachers', sub: 'They’ll get an email to set a password.', btn: 'Add a teacher', go: "showPage('staff');openTeacherForm()" },
     { done: state.students.length > 0, title: 'Add your students', sub: 'One at a time, or send families the sign up link.', btn: 'Add students', go: "showPage('students')" }
   ];
-  if (FEATURES.hifz && !state.tgMissing) steps.push({ done: (state.halfTerms || []).length > 0, title: 'Set your term dates', sub: 'So targets know when each half term starts and ends.', btn: 'Set term dates', go: "showPage('targets');openHalfTerms()" });
+  if (FEATURES.hifz && !state.tgMissing) steps.push({ done: (state.halfTerms || []).length > 0, title: 'Set your term dates', sub: 'So targets know when each half term starts and ends.', btn: 'Set term dates', go: "showPage('settings');openHalfTerms()" });
   return steps;
 }
 const SETUP_KEY = INSTITUTE + '-setup-hidden';
@@ -3705,14 +3768,53 @@ async function saveTeacherFormNow() {
 }
 
 // ── The family sign up link ──
-async function shareSignupLink() {
-  const url = appUrl() + '?join=family';
+async function shareSignupLink(kind = 'family') {
+  const url = appUrl() + '?join=' + kind;
   if (navigator.share && matchMedia('(pointer:coarse)').matches) {
-    try { await navigator.share({ title: APP_TITLE, text: `Register your child with ${APP_TITLE} here:`, url }); return; }
+    try { await navigator.share({ title: APP_TITLE, text: kind === 'family' ? `Register your child with ${APP_TITLE} here:` : `Ask for teacher access to ${APP_TITLE} here:`, url }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); toast('Sign up link copied. Paste it into WhatsApp or a message to families.'); }
+  try { await navigator.clipboard.writeText(url); toast(`Sign up link copied. Paste it into WhatsApp or a message to ${kind === 'family' ? 'families' : 'your teachers'}.`); }
   catch (e) { toast(`Send families this link: ${url}`); }
+}
+
+
+// ── Reports: Lessons, Homework, Targets and Attendance under one menu item ──
+const REPORT_PAGES = ['history', 'homework', 'targets', 'attendance'];
+async function loadAttendance() {
+  const ht = halfTermNow(), sel = $('at-period');
+  sel.querySelector('[value="term"]').hidden = !ht;
+  if (sel.value === 'term' && !ht) sel.value = '27';
+  const from = sel.value === 'term' ? ht.starts_on : isoDaysAgo(+sel.value);
+  const r = await db.from('attendance').select('student_id, class_id, mark').eq('org_id', state.orgId).gte('register_date', from).lte('register_date', localISO());
+  if (r.error) toast('Couldn’t load attendance: ' + r.error.message, 'warn');
+  state.atRows = r.error ? [] : r.data;
+  renderAttendance();
+}
+function renderAttendance() {
+  const sel = $('at-class'), cur = sel.value;
+  sel.innerHTML = '<option value="">All classes</option>' + state.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  sel.value = state.classes.some(c => c.id === cur) ? cur : '';
+  const rows = (state.atRows || []).filter(r => !sel.value || r.class_id === sel.value);
+  const by = new Map();
+  rows.forEach(r => { const o = by.get(r.student_id) || { present: 0, late: 0, absent: 0 }; o[r.mark] = (o[r.mark] || 0) + 1; by.set(r.student_id, o); });
+  const pct = o => { const n = o.present + o.late + o.absent; return n ? Math.round((n - o.absent) / n * 100) : 0; };
+  const list = [...by].map(([id, o]) => ({ st: getStudent(id), o, rate: pct(o) })).filter(x => x.st)
+    .sort((a, b) => a.rate - b.rate || a.st.name.localeCompare(b.st.name));
+  const all = rows.reduce((o, r) => (o[r.mark] = (o[r.mark] || 0) + 1, o), { present: 0, late: 0, absent: 0 });
+  $('at-sum').textContent = rows.length ? `${pct(all)}% attended overall, with ${plural(all.absent, 'absence')} across ${plural(list.length, 'student')}.` : '';
+  $('at-list').innerHTML = list.length ? list.map(x => `<div class="row" role="button" tabindex="0" onclick="viewStudent('${x.st.id}')">
+      ${avatar(x.st.name)}
+      <span class="row-main"><span class="row-title">${esc(x.st.name)}</span><span class="row-sub">${x.o.present} present, ${x.o.late} late, ${x.o.absent} absent</span></span>
+      <span class="at-rate${x.rate < 80 ? ' low' : ''}">${x.rate}%</span>
+    </div>`).join('') : emptyState('No registers yet', 'Once registers are taken for this class and period, attendance shows here.');
+}
+
+// ── Settings ──
+function renderSettings() {
+  const hts = state.halfTerms || [], now = halfTermNow();
+  $('set-terms').innerHTML = hts.length ? hts.map(h => `<div class="need">${ic('calendar')}<span class="need-text">${esc(h.name)}<span class="row-sub">${htRange(h)}</span></span>${now && now.id === h.id ? '<span class="chip">Now</span>' : ''}</div>`).join('')
+    : '<p class="note-text empty" style="margin:6px 0 18px">No term dates yet. Add them so targets and attendance know each half term.</p>';
 }
 
 // ── Students ──
@@ -5627,6 +5729,7 @@ async function saveHalfTerms() {
   await loadTargets();
   state.tgTerm = '';
   renderTargets();
+  if (state.currentPage === 'settings') renderSettings();
   if (state.currentPage === 'student-profile' && state.currentStudentId) viewStudent(state.currentStudentId, true);
   toast('Half terms saved');
 }
