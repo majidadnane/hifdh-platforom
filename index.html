@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hifdh Platform · Every ayah, accounted for</title>
-<meta name="description" content="A portal for madrassahs and Qur'an schools. Every student's place in the mushaf, attendance, homework and parent updates in one place. Built by a hafiz who teaches.">
+<meta name="description" content="Your madrassah's own portal for hifdh, attendance, homework, fees and parents. See every student's progress, not guess it.">
 <meta property="og:title" content="Hifdh Platform · Every ayah, accounted for">
-<meta property="og:description" content="The portal for madrassahs and Qur'an schools, built by a hafiz who teaches. Founding places now open.">
+<meta property="og:description" content="Your madrassah's own portal for hifdh, attendance, homework, fees and parents.">
 <meta property="og:image" content="https://hifdh-platform.uk/assets/og.jpg">
 <meta property="og:url" content="https://hifdh-platform.uk/">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,125 +55,91 @@ h2{font-size:clamp(34px,4.4vw,56px)}
 .nav .btn{height:40px;padding:0 16px;font-size:15px}
 
 /* hero */
-.hero{position:relative;color:var(--d1);overflow:hidden;
-  background:radial-gradient(110% 90% at 0% 0%,#34477A 0%,var(--navy) 42%,var(--ink) 100%)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;min-height:max(760px,100vh);padding-top:120px;padding-bottom:96px}
-.hero h1{font-size:clamp(48px,6.2vw,84px);margin-bottom:24px}
+.hero{position:relative;color:var(--d1);overflow:hidden;background:radial-gradient(110% 80% at 0% 0%,#34477A 0%,var(--navy) 42%,var(--ink) 100%)}
+.hero .wrap{padding-top:176px}
+.hero-text{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end;margin-bottom:72px}
+.hero h1{font-size:clamp(48px,6.4vw,88px)}
 .hero h1 span{color:var(--gold)}
-.hero .lede{color:var(--d2);margin-bottom:40px}
+.hero .lede{color:var(--d2);margin-bottom:32px}
 .actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hero .link{color:var(--d1)}
 .hero .link:hover{color:var(--gold)}
-.hero-note{margin-top:48px;font-size:14px;color:var(--d3)}
 
-/* the moment: notebook to record */
-.scene{position:relative;height:620px}
-.sheet{position:absolute;left:0;top:24px;width:430px;transform:rotate(-3deg);font-family:Kalam,cursive;color:#22336E;
-  background:#FBF7EE;border-radius:4px;padding:28px 0 36px;
-  box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -16px rgba(5,10,25,.55);
-  background-image:linear-gradient(90deg,transparent 64px,rgba(196,72,72,.45) 64px,rgba(196,72,72,.45) 65.5px,transparent 65.5px),repeating-linear-gradient(transparent 0 47px,rgba(70,100,160,.22) 47px 48px)}
-.sheet .row{display:flex;align-items:flex-end;height:48px;padding:0 24px 6px 84px;font-size:23px;line-height:1;white-space:nowrap}
-.sheet .row b{font-weight:400;width:104px;flex:none}
-.sheet .date{font-size:20px;color:#5D6D98}
-.sheet .row.miss{position:relative}
-.sheet .row.miss svg{position:absolute;left:176px;bottom:2px}
-.card{position:absolute;right:0;top:244px;width:380px;background:var(--white);color:var(--t1);border-radius:16px;padding:24px;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 32px 64px -20px rgba(5,10,25,.7)}
-.card-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--navy)}
-.card-top .who{font-weight:600;font-size:16px;line-height:1.3}
-.card-top .who small{display:block;font-weight:400;font-size:13px;color:var(--t3)}
-.status{margin-left:auto;font-size:13px;font-weight:500;color:#3C7A55;display:flex;align-items:center;gap:6px}
-.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#3C7A55}
-.verse{background:var(--paper);border-radius:10px;padding:16px 16px 12px;margin-bottom:16px}
-.verse .ar{font-size:26px;line-height:1.7;color:var(--ink);text-align:right}
-.verse .ref{display:flex;justify-content:space-between;font-size:14px;color:var(--t2);margin-top:4px}
-.verse .ref b{font-weight:600;color:var(--t1)}
-.facts{list-style:none;font-size:14px}
-.facts li{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
-.facts li span:first-child{color:var(--t3)}
-.facts li span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
-.bar{height:4px;border-radius:2px;background:var(--paper-2);margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;width:5%;background:var(--gold)}
+/* framed product shots */
+.frame{border-radius:14px;overflow:hidden;background:#0d1322;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -24px rgba(5,10,25,.7)}
+.frame .bar{height:32px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#1a2238}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:rgba(246,242,234,.18)}
+.frame .bar span{margin-left:12px;font-size:12px;color:var(--d3)}
+.frame img{width:100%;height:auto}
+.hero .frame{margin-bottom:-120px;border-radius:14px 14px 0 0}
+.hero-base{height:120px;background:var(--paper)}
 
-/* story */
-.story{padding:144px 0 128px;background:radial-gradient(90% 70% at 0% 0%,#FBF6EC 0%,var(--paper) 60%)}
-.story .wrap{display:grid;grid-template-columns:5fr 6fr;gap:96px}
-.story h2{position:sticky;top:64px}
-.story h2 span{color:var(--gold-ink)}
-.story-body p{font-size:19px;color:var(--t2);margin-bottom:24px;max-width:600px}
-.story-body p.big{font-size:26px;line-height:1.4;color:var(--t1);letter-spacing:-.01em}
-.ayah{margin:48px 0;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ayah .ar{font-size:34px;line-height:1.8;color:var(--navy)}
-.ayah p{font-size:15px!important;color:var(--t3)!important;margin:8px 0 0!important}
-.sign{display:flex;align-items:center;gap:16px;margin-top:40px}
-.sign .avatar{width:48px;height:48px;background:var(--navy);color:var(--paper);font-size:16px}
-.sign strong{display:block;font-weight:600}
-.sign span{font-size:15px;color:var(--t3)}
+/* pain points */
+.pain{padding:96px 0 128px;background:var(--paper)}
+.pain h2{max-width:880px;margin-bottom:56px}
+.pain h2 span{color:var(--gold-ink)}
+.rows{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.prow .hand{font-family:Kalam,cursive;font-size:30px;line-height:1.25;color:#22336E}
+.prow p{font-size:18px;color:var(--t2)}
+.prow p strong{color:var(--t1);font-weight:600}
 
-/* what it does */
-.does{padding:128px 0;background:var(--white)}
-.does-head{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:end;margin-bottom:72px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.feature{padding:32px 32px 40px 0;border-bottom:1px solid var(--line)}
-.feature:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
-.feature h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
-.feature p{font-size:16px;color:var(--t2)}
-.feature .k{font-family:Kalam,cursive;color:var(--gold-ink);font-size:18px;margin-bottom:16px;display:block}
+/* progress */
+.progress{padding:128px 0;background:var(--white)}
+.sec-head{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:end;margin-bottom:56px}
+.progress .frame{max-width:1000px;margin:0 auto;background:#fff}
+.progress .frame .bar{background:#EEE9F3}
+.progress .frame .bar i{background:rgba(20,27,46,.14)}
+.progress .frame .bar span{color:var(--t3)}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1000px;margin:48px auto 0}
+.notes h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.notes p{font-size:15px;color:var(--t2)}
+.caption{max-width:1000px;margin:24px auto 0;font-size:14px;color:var(--t3)}
 
-/* roles */
-.roles{padding:128px 0;color:var(--d1);background:radial-gradient(100% 80% at 0% 0%,#2E3F6E 0%,var(--navy) 50%,#18233F 100%)}
-.roles h2{max-width:720px;margin-bottom:64px}
-.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.role{padding:0 40px;border-left:1px solid var(--dline)}
-.role:first-child{padding-left:0;border-left:0}
-.role h3{font-size:22px;margin-bottom:12px}
-.role p{color:var(--d2);font-size:16px}
-.role .ex{margin-top:24px;font-size:14px;color:var(--d3);border-top:1px solid var(--dline);padding-top:16px}
-.horizons{margin-top:96px;padding-top:40px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:16px;color:var(--d2)}
-.horizons strong{color:var(--d1);font-weight:500}
+/* your portal */
+.yours{padding:128px 0 144px;color:var(--d1);overflow:hidden;background:radial-gradient(100% 80% at 0% 0%,#2E3F6E 0%,var(--navy) 50%,#18233F 100%)}
+.yours .lede{color:var(--d2)}
+.pair{position:relative;height:clamp(340px,42vw,580px);margin-top:16px}
+.pair figure{position:absolute;width:60%}
+.pair figure:first-child{left:0;top:0}
+.pair figure:last-child{right:0;bottom:0}
+.pair figcaption{margin-top:12px;font-size:14px;color:var(--d3)}
+.pair figure:first-child figcaption{position:absolute;left:0;top:-32px;margin:0}
+.ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px;border-top:1px solid var(--dline);padding-top:32px}
+.ticks h3{font-size:18px;margin-bottom:6px}
+.ticks p{font-size:15px;color:var(--d2)}
 
-/* founding */
-.founding{padding:128px 0;background:radial-gradient(110% 100% at 0% 0%,#E2B460 0%,var(--gold) 45%,#B5832F 100%);color:var(--ink)}
-.founding .wrap{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:start}
-.founding .eyebrow{color:var(--navy)}
-.founding .lede{color:rgba(20,27,46,.78)}
-.founding ul{list-style:none;margin-top:40px}
-.founding li{padding:16px 0;border-top:1px solid rgba(20,27,46,.16);font-size:17px}
-.founding li strong{font-weight:600}
+/* pricing placeholder */
+.pricing{padding:128px 0;background:var(--paper)}
+.price-box{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;padding:48px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.price-box p{font-size:18px;color:var(--t2);margin-bottom:24px}
+.btn-navy{background:var(--navy);color:var(--d1)}
+.btn-navy:hover{background:var(--navy-hi)}
+
+/* demo */
+.demo{padding:128px 0;background:radial-gradient(110% 100% at 0% 0%,#E2B460 0%,var(--gold) 45%,#B5832F 100%);color:var(--ink)}
+.demo .wrap{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.demo .lede{color:rgba(20,27,46,.78);margin-top:24px}
+.founder{display:flex;align-items:center;gap:16px;margin-top:40px;font-size:15px;color:rgba(20,27,46,.78)}
+.founder b{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--paper);font-weight:600}
 form{background:var(--white);border-radius:20px;padding:40px;box-shadow:0 40px 80px -32px rgba(60,40,10,.5)}
-form h3{font-size:24px;margin-bottom:8px}
-form > p{font-size:15px;color:var(--t2);margin-bottom:28px}
+form h3{font-size:24px;margin-bottom:24px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:16px}
 input,select{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid rgba(20,27,46,.18);border-radius:10px;font:16px Inter,sans-serif;color:var(--t1);background:#fff;transition:border-color .2s var(--ease)}
 input:hover,select:hover{border-color:rgba(20,27,46,.32)}
-form .btn{width:100%;justify-content:center;margin-top:8px;background:var(--navy);color:var(--d1)}
-form .btn:hover{background:var(--navy-hi)}
-.fine{font-size:13px;color:var(--t3);margin-top:16px;text-align:center}
+form .btn{width:100%;justify-content:center;margin-top:8px}
 .sent{display:none;text-align:center;padding:48px 0}
 .sent h3{margin-bottom:12px}
 
-/* faq */
-.faq{padding:128px 0;background:var(--paper)}
-.faq .wrap{display:grid;grid-template-columns:5fr 6fr;gap:96px}
-details{border-top:1px solid var(--line);padding:24px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{font-weight:500;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--t3);font-weight:400;transition:transform .2s var(--ease)}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--t2);margin-top:12px;max-width:600px}
-
-/* footer */
-footer{color:var(--d2);background:var(--ink);padding:80px 0 40px;font-size:15px;position:relative;overflow:hidden}
+footer{color:var(--d2);background:var(--ink);padding:72px 0 40px;font-size:15px}
 footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
 footer img{height:32px;width:auto}
 footer .tag{font-size:28px;color:var(--d1);font-weight:600;letter-spacing:-.02em;margin-top:24px}
 footer nav{display:flex;flex-direction:column;gap:12px}
 footer nav a{text-decoration:none;transition:color .2s var(--ease)}
 footer nav a:hover{color:var(--d1)}
-footer .bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--d3);font-size:14px}
+footer .bottom{margin-top:72px;padding-top:24px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--d3);font-size:14px}
 
 .rise{opacity:0;transform:translateY(8px);animation:rise .7s var(--ease) forwards}
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.3s}
@@ -183,15 +149,17 @@ footer .bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--dline
 @media (max-width:1000px){
   .nav ul{display:none}
   .nav .btn{margin-left:auto}
-  .hero .wrap,.story .wrap,.does-head,.founding .wrap,.faq .wrap{grid-template-columns:1fr;gap:48px}
-  .hero .wrap{min-height:0;padding-top:136px;padding-bottom:80px}
-  .story h2{position:static}
-  .scene{height:520px;max-width:520px}
-  .features{grid-template-columns:1fr 1fr}
-  .feature,.feature:not(:nth-child(3n+1)){padding:28px 24px 32px 0;border-left:0}
-  .feature:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
-  .roles-grid{grid-template-columns:1fr;gap:40px}
-  .role,.role:first-child{padding:0;border:0}
+  .hero-text,.sec-head,.prow,.price-box,.demo .wrap{grid-template-columns:1fr;gap:24px}
+  .hero .wrap{padding-top:136px}
+  .hero-text{margin-bottom:48px}
+  .prow{gap:8px}
+  .notes{grid-template-columns:1fr 1fr}
+  .pair{height:auto}
+  .pair figure{position:static;width:100%}
+  .pair figure:first-child figcaption{position:static;margin-top:12px}
+  .pair figure + figure{margin-top:32px}
+  .ticks{grid-template-columns:1fr;gap:24px}
+  .demo .wrap{gap:48px}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -200,23 +168,19 @@ footer .bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--dline
   .nav img{height:26px}
   .nav .btn{display:none}
   .hero h1{font-size:44px}
-  .lede,.story-body p{font-size:17px}
-  .story-body p.big{font-size:22px}
-  .story,.does,.roles,.founding,.faq{padding:88px 0}
+  .lede{font-size:17px}
   h2{font-size:34px}
-  .scene{height:580px}
-  .sheet{width:300px;padding:20px 0 24px;background-image:linear-gradient(90deg,transparent 44px,rgba(196,72,72,.45) 44px,rgba(196,72,72,.45) 45.5px,transparent 45.5px),repeating-linear-gradient(transparent 0 39px,rgba(70,100,160,.22) 39px 40px)}
-  .sheet .row{height:40px;font-size:18px;padding:0 12px 5px 56px}
-  .sheet .row b{width:76px}
-  .sheet .date{font-size:16px}
-  .sheet .row.miss svg{left:128px;width:130px}
-  .card{width:300px;padding:18px;top:210px}
-  .verse .ar{font-size:21px}
-  .features{grid-template-columns:1fr}
-  .feature,.feature:nth-child(even){padding:24px 0 28px;border-left:0}
+  .pain,.progress,.yours,.pricing,.demo{padding:88px 0}
+  .prow .hand{font-size:26px}
+  .prow p{font-size:16px}
+  .notes{grid-template-columns:1fr;gap:20px}
+  .frame .bar{height:24px}
+  .frame .bar span{display:none}
+  .hero .frame{margin-bottom:-56px}
+  .hero-base{height:56px}
+  .price-box{padding:28px 20px}
   .grid2{grid-template-columns:1fr;gap:0}
   form{padding:28px 20px}
-  .ayah .ar{font-size:26px}
 }
 </style>
 </head>
@@ -226,159 +190,127 @@ footer .bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--dline
   <div class="wrap">
     <a href="/" aria-label="Hifdh Platform home"><img src="/assets/logo-horizontal-white.svg" alt="Hifdh Platform" width="144" height="32"></a>
     <ul>
-      <li><a href="#story">The story</a></li>
-      <li><a href="#what">What it does</a></li>
-      <li><a href="#faq">Questions</a></li>
+      <li><a href="#why">Why it helps</a></li>
+      <li><a href="#progress">Progress</a></li>
+      <li><a href="#yours">Your portal</a></li>
+      <li><a href="#pricing">Pricing</a></li>
     </ul>
-    <a class="btn btn-gold" href="#founding">Founding places</a>
+    <a class="btn btn-gold" href="#demo">Book a demo</a>
   </div>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <div>
-      <p class="eyebrow rise">For madrassahs and Qur'an schools</p>
-      <h1 class="rise d1">Every ayah, <span>accounted for.</span></h1>
-      <p class="lede rise d2">Every student's place in the mushaf, their attendance, homework and revision, recorded the moment they recite and shared with their parents that same evening.</p>
-      <div class="actions rise d2">
-        <a class="btn btn-gold" href="#founding">Request a founding place</a>
-        <a class="link" href="#story">Why I built it</a>
+    <div class="hero-text">
+      <div>
+        <p class="eyebrow rise">For madrassahs and Qur'an schools</p>
+        <h1 class="rise d1">Every ayah, <span>accounted for.</span></h1>
       </div>
-      <p class="hero-note rise d3">Built by a hafiz who still teaches every week. Opening to new schools in 2027, in'sha'Allah.</p>
-    </div>
-
-    <div class="scene rise d3" aria-label="A teacher's handwritten notebook where one student's line is blank, next to the same lesson recorded in Hifdh Platform">
-      <div class="sheet" aria-hidden="true">
-        <div class="row date">Mon 7 Dec</div>
-        <div class="row"><b>Yusuf</b>Al-Mulk, to ayah 2 ✓</div>
-        <div class="row miss"><b>Bilal</b>
-          <svg width="170" height="34" viewBox="0 0 170 34" fill="none"><path d="M6 19c2-8 40-13 82-13s76 4 76 11-34 12-80 12S4 26 7 17c1-3 8-7 21-9" stroke="#22336E" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg>
+      <div class="rise d2">
+        <p class="lede">One portal for hifdh, attendance, homework, fees and parents. Made for how madrassahs really run.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#demo">Book a demo</a>
+          <a class="link" href="#progress">See the progress graph</a>
         </div>
-        <div class="row"><b>Maryam</b>revise Juz 28 ??</div>
-        <div class="row"><b>Hamza</b>An-Naba p.582, again</div>
-        <div class="row"><b>Aisha</b>Al-Qalam p.564</div>
-        <div class="row"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-top">
-          <div class="avatar">B</div>
-          <div class="who">Bilal Hussain<small>Hifdh · Monday evening class</small></div>
-          <div class="status">Recorded</div>
-        </div>
-        <div class="verse">
-          <div class="ar" lang="ar">تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ</div>
-          <div class="ref"><b>Al-Mulk 1 to 12</b><span>Heard 7:42pm</span></div>
-        </div>
-        <ul class="facts">
-          <li><span>Next lesson</span><span>Al-Mulk 13 to 20</span></li>
-          <li><span>Revision</span><span>An-Naba to Abasa</span></li>
-          <li><span>Parent update</span><span>Sent</span></li>
-        </ul>
-        <div class="bar" title="Juz 29, page 1 of 20"><i></i></div>
       </div>
     </div>
+    <div class="frame rise d3"><div class="bar"><i></i><i></i><i></i><span>hifdh-platform.uk/horizons</span></div>
+      <img src="/assets/portal-horizons.jpg" alt="The home screen of the Horizons Madrassah portal, showing today's classes, registers and students to record" width="2000" height="1250">
+    </div>
   </div>
+  <div class="hero-base"></div>
 </section>
 
-<section class="story" id="story">
+<section class="pain" id="why">
   <div class="wrap">
-    <h2>I finished my hifdh at 13. <span>Then I went looking for the papers.</span></h2>
-    <div class="story-body">
-      <p class="big">My Ustadh wrote my targets on slips of paper. Every page I memorised was written down somewhere. Today I can't show you a single one.</p>
-      <p>For many of us who went to madrassah, the story is the same. Years of recitation, kept in a teacher's head, a notebook and a pile of paper that never survived.</p>
-      <p>Then I started teaching, and I held the pen. Twenty-five students in an evening, five lessons a week, one notebook. "Where were you up to?" became the first question of every lesson, and some nights the answer was nowhere.</p>
-      <div class="ayah">
-        <div class="ar" lang="ar">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ</div>
-        <p>"And We have certainly made the Qur'an easy to remember, so is there anyone who will be mindful?" Al-Qamar 54:17</p>
-      </div>
-      <p>Allah made the Qur'an easy to remember. Keeping track of it shouldn't be the hard part. So I built what my Ustadh never had: one place where every student's journey is written down properly, and kept.</p>
-      <div class="sign">
-        <div class="avatar">AM</div>
-        <div><strong>Adnane Majid</strong><span>Hafiz, Imam in Birmingham and founder</span></div>
-      </div>
+    <h2>The notebook was never built for this. <span>Hifdh Platform is.</span></h2>
+    <div class="rows">
+      <div class="prow"><div class="hand">"Where were you up to?"</div><p><strong>Every lesson saved to the ayah.</strong> Open a student and see where they stopped, what comes next and what to revise.</p></div>
+      <div class="prow"><div class="hand">"Is he actually improving?"</div><p><strong>Progress you can see.</strong> Pace, consistency and a forecast for every student, worked out from their lessons.</p></div>
+      <div class="prow"><div class="hand">"Parents only find out at the end of term."</div><p><strong>Parents follow along from their phone,</strong> the same evening their student recites.</p></div>
+      <div class="prow"><div class="hand">"Who hasn't paid this month?"</div><p><strong>Registers and fees in one place,</strong> with the gaps already flagged for you.</p></div>
     </div>
   </div>
 </section>
 
-<section class="does" id="what">
+<section class="progress" id="progress">
   <div class="wrap">
-    <div class="does-head">
-      <h2>Everything a Qur'an class needs. Nothing it doesn't.</h2>
-      <p class="lede">Made around how madrassahs actually run: short lessons, many students, a teacher listening while writing. Each school gets its own portal with its own name on it.</p>
+    <div class="sec-head">
+      <h2>See progress. Don't guess it.</h2>
+      <p class="lede">Each lesson a teacher records builds a picture of the student's hifdh, so you know who is moving forward and who needs help.</p>
     </div>
-    <div class="features">
-      <div class="feature"><span class="k">to the ayah</span><h3>Hifdh positions</h3><p>Where each student is in the mushaf, what they recite next and what they revise, kept lesson by lesson.</p></div>
-      <div class="feature"><span class="k">first letters</span><h3>Qaidah progress</h3><p>Follow beginners lesson by lesson until the day they move on to the mushaf.</p></div>
-      <div class="feature"><span class="k">two taps</span><h3>Attendance</h3><p>Mark the register at the start of class and see who has been missing before it becomes a pattern.</p></div>
-      <div class="feature"><span class="k">set and seen</span><h3>Homework</h3><p>Set targets for the week so students and parents know exactly what to practise at home.</p></div>
-      <div class="feature"><span class="k">same evening</span><h3>Parent updates</h3><p>Parents see their own student's progress from their phone. No more chasing on WhatsApp.</p></div>
-      <div class="feature"><span class="k">no awkward chats</span><h3>Fees</h3><p>See who has paid and who hasn't, and send reminders without a teacher having to ask.</p></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Student profile</span></div>
+      <img src="/assets/progress.jpg" alt="A student's hifdh progress: 1.2 juz memorised, a steady pace, a forecast for finishing Juz 29, a graph of lines memorised over time, new lines each lesson and a map of the 30 juz" width="1600" height="1488" loading="lazy">
     </div>
+    <div class="notes">
+      <div><h3>Total memorised</h3><p>Every line since they joined, counted in the Madinah mushaf.</p></div>
+      <div><h3>Pace and consistency</h3><p>New lines each lesson, and whether that pace is holding.</p></div>
+      <div><h3>Forecast</h3><p>When they'll finish their current juz, at the pace they're going.</p></div>
+      <div><h3>The 30 juz</h3><p>What they know, and how recently they revised it.</p></div>
+    </div>
+    <p class="caption">From the Horizons Madrassah portal, shown with demo students.</p>
   </div>
 </section>
 
-<section class="roles">
+<section class="yours" id="yours">
   <div class="wrap">
-    <h2>One portal. Each person sees what is theirs.</h2>
-    <div class="roles-grid">
-      <div class="role"><h3>Headteachers</h3><p>See every class, every teacher and every student in one place. Know how the school is really doing, not just how it feels.</p><p class="ex">Classes, teachers, subjects, fees and reports</p></div>
-      <div class="role"><h3>Teachers</h3><p>Open your class, hear the student, record the lesson. Your own classes only, on any phone, laptop or tablet.</p><p class="ex">Registers, positions, homework</p></div>
-      <div class="role"><h3>Parents</h3><p>Follow your student's hifdh from home and know what to practise with them tonight. Read only, nothing to manage.</p><p class="ex">Progress, homework, attendance</p></div>
+    <div class="sec-head">
+      <h2>Your madrassah's own portal.</h2>
+      <p class="lede">Your name, your logo and your colours, at your own address. Teachers and parents see your madrassah, not ours.</p>
     </div>
-    <div class="horizons"><span><strong>Built alongside Horizons,</strong> our first school, with real teachers and real classes.</span><span>For students of every age, from first letters to the final juz.</span></div>
+    <div class="pair">
+      <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>hifdh-platform.uk/horizons</span></div><img src="/assets/portal-horizons.jpg" alt="The Horizons Madrassah portal in its purple and gold" width="2000" height="1250" loading="lazy"></div><figcaption>Horizons Madrassah</figcaption></figure>
+      <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>hifdh-platform.uk/your-madrassah</span></div><img src="/assets/portal-yours.jpg" alt="The same portal made for another madrassah, in green with its own name" width="2000" height="1250" loading="lazy"></div><figcaption>Yours, made to match your madrassah</figcaption></figure>
+    </div>
+    <div class="ticks">
+      <div><h3>Set up with you</h3><p>We bring in your classes, teachers and students, so you start on day one.</p></div>
+      <div><h3>Only what you teach</h3><p>Hifdh, qaidah, revision or recitation, switched on class by class.</p></div>
+      <div><h3>Everyone sees their part</h3><p>Headteachers see the whole school. Teachers see their classes. Parents see their own students.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="founding" id="founding">
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <!-- PRICING: placeholder until Adnane sends the plans -->
+    <div class="price-box">
+      <h2>Pricing</h2>
+      <div>
+        <p>Simple monthly plans for every size of madrassah. Full pricing is coming soon, in'sha'Allah.</p>
+        <a class="btn btn-navy" href="#demo">Ask about pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Founding schools</p>
-      <h2>We're opening ten founding places.</h2>
-      <p class="lede" style="margin-top:24px">Before we open to everyone, in'sha'Allah, we're welcoming a small group of madrassahs to start with us.</p>
-      <ul>
-        <li><strong>Set up personally.</strong> Your classes, teachers and students moved in for you.</li>
-        <li><strong>A say in what comes next.</strong> Founding schools shape what we build.</li>
-        <li><strong>Founding terms.</strong> Shared with you directly when we speak.</li>
-      </ul>
+      <h2>See it with your own classes.</h2>
+      <p class="lede">Tell us about your madrassah and we'll show you around the portal in fifteen minutes.</p>
+      <div class="founder"><b>AM</b><span>Built by Adnane Majid, a hafiz and Imam in Birmingham who still teaches every week.</span></div>
     </div>
-
     <form id="join" novalidate>
       <div class="ask">
-        <h3>Request a founding place</h3>
-        <p>Takes a minute. Adnane will reply personally.</p>
+        <h3>Book a demo</h3>
         <label>Your name<input name="name" autocomplete="name" required></label>
         <div class="grid2">
-          <label>Madrassah or school<input name="school" autocomplete="organization" required></label>
+          <label>Madrassah<input name="school" autocomplete="organization" required></label>
           <label>Town or city<input name="city" autocomplete="address-level2" required></label>
         </div>
         <div class="grid2">
           <label>Your role<select name="role"><option>Headteacher</option><option>Committee member</option><option>Teacher</option><option>Other</option></select></label>
-          <label>Number of students<select name="size"><option>Under 50</option><option>50 to 150</option><option>150 to 300</option><option>Over 300</option></select></label>
+          <label>Students<select name="size"><option>Under 50</option><option>50 to 150</option><option>150 to 300</option><option>Over 300</option></select></label>
         </div>
         <label>Phone or email<input name="contact" required></label>
-        <button class="btn" type="submit">Send request</button>
-        <p class="fine">Prefer Instagram? Comment PORTAL on any post at <a href="https://instagram.com/hifdhplatform">@hifdhplatform</a></p>
+        <button class="btn btn-navy" type="submit">Book a demo</button>
       </div>
       <div class="sent" role="status">
         <h3>JazakAllahu khayran</h3>
         <p>Your email app should have opened with your request ready to send. If it didn't, message us at <a href="https://instagram.com/hifdhplatform">@hifdhplatform</a>.</p>
       </div>
     </form>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <h2>Questions headteachers ask</h2>
-    <div>
-      <details><summary>Is it only for hifdh classes?</summary><p>No. Schools also run qaidah and other subjects in it. Hifdh is where it goes deepest, down to the ayah.</p></details>
-      <details><summary>Do our teachers need training?</summary><p>If they can use WhatsApp, they can use it. Founding schools are set up personally, and Adnane shows your teachers around.</p></details>
-      <details><summary>What do parents need?</summary><p>A phone. They join through a link from the school and only ever see their own students.</p></details>
-      <details><summary>Will it carry our school's name?</summary><p>Yes. Each school has its own portal with its own name and logo. Hifdh Platform stays quietly in the corner.</p></details>
-      <details><summary>How much will it cost?</summary><p>Founding terms are shared with each school directly before we open, in'sha'Allah. Request a place and Adnane will talk you through them.</p></details>
-    </div>
   </div>
 </section>
 </main>
@@ -391,17 +323,18 @@ footer .bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--dline
         <p class="tag">Every ayah, accounted for.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#story">The story</a>
-        <a href="#founding">Founding places</a>
+        <a href="#progress">Progress</a>
+        <a href="#yours">Your portal</a>
+        <a href="#demo">Book a demo</a>
         <a href="https://instagram.com/hifdhplatform">Instagram</a>
       </nav>
     </div>
-    <div class="bottom"><span>Made in Birmingham</span><span>Already with us? Sign in through your school's own link.</span></div>
+    <div class="bottom"><span>Made in Birmingham</span><span>Already with us? Sign in through your madrassah's own link.</span></div>
   </div>
 </footer>
 
 <script>
-// Where founding requests are sent. Change this to the inbox you want them in.
+// Where demo requests are sent. Change this to the inbox you want them in.
 const CONTACT_EMAIL = "hello@hifdh-platform.uk";
 const f = document.getElementById("join");
 f.addEventListener("submit", e => {
@@ -409,8 +342,8 @@ f.addEventListener("submit", e => {
   const bad = [...f.querySelectorAll("[required]")].find(i => !i.value.trim());
   if (bad) { bad.focus(); return; }
   const d = Object.fromEntries(new FormData(f));
-  const body = `Name: ${d.name}\nSchool: ${d.school}\nTown or city: ${d.city}\nRole: ${d.role}\nStudents: ${d.size}\nContact: ${d.contact}`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Founding place: " + d.school)}&body=${encodeURIComponent(body)}`;
+  const body = `Name: ${d.name}\nMadrassah: ${d.school}\nTown or city: ${d.city}\nRole: ${d.role}\nStudents: ${d.size}\nContact: ${d.contact}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demo request: " + d.school)}&body=${encodeURIComponent(body)}`;
   f.querySelector(".ask").style.display = "none";
   f.querySelector(".sent").style.display = "block";
 });
